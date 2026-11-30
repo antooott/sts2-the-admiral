@@ -132,6 +132,7 @@
   "ADMIRAL-BATH_TIME.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold] for each other card in your [gold]Hand[/gold].",
   "ADMIRAL-BATH_TIME.title": "Bath Time",
   "ADMIRAL-RUMMAGE.description": "Discard any number of cards, then draw that many.",
+  "ADMIRAL-RUMMAGE.selectionScreenPrompt": "Choose any number of cards to replace.",
   "ADMIRAL-RUMMAGE.title": "Rummage",
   "ADMIRAL-BREACH.description": "Your [gold]Cannon Fire[/gold] applies [gold]Vulnerable[/gold].",
   "ADMIRAL-BREACH.title": "Breach",
