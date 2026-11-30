@@ -106,6 +106,8 @@
   "ADMIRAL-SUPPRESSIVE_FIRE.title": "Suppressive Fire",
   "ADMIRAL-BOAST.description": "Deal {Damage:diff()} damage.\\n[gold]Prosper:[/gold] Gain {VigorPower:diff()} [gold]Vigor[/gold].",
   "ADMIRAL-BOAST.title": "Boast",
+  "ADMIRAL-SEA_LEGS.description": "On even turns, gain {SeaLegsPower:diff()} [gold]Strength[/gold] this turn.\\n On odd turns, gain {SeaLegsPower:diff()} [gold]Dexterity[/gold] this turn.",
+  "ADMIRAL-SEA_LEGS.title": "Sea Legs",
 
   "ADMIRAL-DRAG_UNDER.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nThe next Attack you play deals {IfUpgraded:show:triple|double} damage and applies [gold]Doom[/gold] equal to damage dealt.",
   "ADMIRAL-DRAG_UNDER.title": "Drag Under",

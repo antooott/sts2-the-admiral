@@ -64,5 +64,8 @@
   "ADMIRAL-SUPPRESSIVE_FIRE_POWER.title": "Suppressive Fire",
   "ADMIRAL-BREACH_POWER.description": "Your [gold]Cannon Fire[/gold] applies [gold]Vulnerable[/gold].",
   "ADMIRAL-BREACH_POWER.smartDescription": "Your [gold]Cannon Fire[/gold] applies [gold]Vulnerable[/gold].",
-  "ADMIRAL-BREACH_POWER.title": "Breach"
+  "ADMIRAL-BREACH_POWER.title": "Breach",
+  "ADMIRAL-SEA_LEGS_POWER.description": "On even turns, gain 1 [gold]Strength[/gold] this turn.\\n On odd turns, gain 1 [gold]Dexterity[/gold] this turn.",
+  "ADMIRAL-SEA_LEGS_POWER.smartDescription": "On even turns, gain {Amount:abs()} [gold]Strength[/gold] this turn.\\n On odd turns, gain {Amount:abs()} [gold]Dexterity[/gold] this turn.",
+  "ADMIRAL-SEA_LEGS_POWER.title": "Sea Legs"
 }
