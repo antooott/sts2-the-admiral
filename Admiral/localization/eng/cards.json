@@ -100,6 +100,8 @@
   "ADMIRAL-FEINT.title": "Feint",
   "ADMIRAL-MUNCHIES.description": "The first time you play a [gold]Catch[/gold] each turn, gain {energyPrefix:energyIcons(1)}.",
   "ADMIRAL-MUNCHIES.title": "Munchies",
+  "ADMIRAL-FAITHFUL_LOOTING.description": "Draw {Cards:diff()} cards.\\nDiscard {Cards:diff()} cards.\\nIncrease this card's cost by 1.",
+  "ADMIRAL-FAITHFUL_LOOTING.title": "Faithful Looting",
 
   "ADMIRAL-DRAG_UNDER.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nThe next Attack you play deals {IfUpgraded:show:triple|double} damage and applies [gold]Doom[/gold] equal to damage dealt.",
   "ADMIRAL-DRAG_UNDER.title": "Drag Under",
