@@ -58,5 +58,8 @@
   "ADMIRAL-ENTANGLED_POWER.title": "Entangled",
   "ADMIRAL-MUNCHIES_POWER.description": "The first time you play a [gold]Catch[/gold] each turn, gain {energyPrefix:energyIcons(1)}.",
   "ADMIRAL-MUNCHIES_POWER.smartDescription": "The first {Amount:plural:time|[blue]{Amount:abs()}[blue] times} you play a [gold]Catch[/gold] each turn, gain {energyPrefix:energyIcons(1)}.",
-  "ADMIRAL-MUNCHIES_POWER.title": "Munchies"
+  "ADMIRAL-MUNCHIES_POWER.title": "Munchies",
+  "ADMIRAL-SUPPRESSION_POWER.description": "Whenever you [gold]Fire[/gold] your [gold]Cannon[/gold], gain 1 [gold]Block[/gold].",
+  "ADMIRAL-SUPPRESSION_POWER.smartDescription": "Whenever you [gold]Fire[/gold] your [gold]Cannon[/gold], gain {Amount:abs()} [gold]Block[/gold].",
+  "ADMIRAL-SUPPRESSION_POWER.title": "Covering Fire"
 }

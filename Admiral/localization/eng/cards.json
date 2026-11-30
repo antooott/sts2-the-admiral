@@ -102,6 +102,8 @@
   "ADMIRAL-MUNCHIES.title": "Munchies",
   "ADMIRAL-FAITHFUL_LOOTING.description": "Draw {Cards:diff()} cards.\\nDiscard {Cards:diff()} cards.\\nIncrease this card's cost by 1.",
   "ADMIRAL-FAITHFUL_LOOTING.title": "Faithful Looting",
+  "ADMIRAL-SUPPRESSION.description": "Whenever you [gold]Fire[/gold] your [gold]Cannon[/gold], gain {SuppressionPower:diff()} [gold]Block[/gold].",
+  "ADMIRAL-SUPPRESSION.title": "Suppression",
 
   "ADMIRAL-DRAG_UNDER.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nThe next Attack you play deals {IfUpgraded:show:triple|double} damage and applies [gold]Doom[/gold] equal to damage dealt.",
   "ADMIRAL-DRAG_UNDER.title": "Drag Under",
