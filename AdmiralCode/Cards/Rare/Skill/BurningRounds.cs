@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 
-public sealed class BurningRounds() : AdmiralCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
+public sealed class BurningRounds() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new LoadVar(2)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CannonPower>(), HoverTipFactory.FromPower<BurningRoundsPower>(), HoverTipFactory.FromPower<BurnPower>()];
