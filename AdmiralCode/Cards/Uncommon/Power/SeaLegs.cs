@@ -17,7 +17,8 @@ public class SeaLegs() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, Tar
     {
         await PowerCmd.Apply<SeaLegsPower>(choiceContext, this.Owner.Creature, DynamicVars["SeaLegsPower"].IntValue, this.Owner.Creature, this);
         if (this.Owner.PlayerCombatState!.TurnNumber % 2 == 0)
+            await PowerCmd.Apply<SeaLegsDexterityPower>(choiceContext, this.Owner.Creature, DynamicVars["SeaLegsPower"].BaseValue, this.Owner.Creature, this);
+        else
             await PowerCmd.Apply<SeaLegsStrengthPower>(choiceContext, this.Owner.Creature, DynamicVars["SeaLegsPower"].BaseValue, this.Owner.Creature, this);
-        await PowerCmd.Apply<SeaLegsDexterityPower>(choiceContext, this.Owner.Creature, DynamicVars["SeaLegsPower"].BaseValue, this.Owner.Creature, this);
     }
 }

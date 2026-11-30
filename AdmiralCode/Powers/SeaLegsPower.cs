@@ -18,8 +18,9 @@ public sealed class SeaLegsPower : AdmiralPower
             return;
         this.Flash();
         if (this.Owner.Player!.PlayerCombatState!.TurnNumber % 2 == 0)
+            await PowerCmd.Apply<SeaLegsDexterityPower>(choiceContext, this.Owner, this.Amount, this.Owner, null);
+        else
             await PowerCmd.Apply<SeaLegsStrengthPower>(choiceContext, this.Owner, this.Amount, this.Owner, null);
-        await PowerCmd.Apply<SeaLegsDexterityPower>(choiceContext, this.Owner, this.Amount, this.Owner, null);
 
     }
 }
