@@ -1,6 +1,8 @@
 using Admiral.AdmiralCode.CardPiles;
+using Admiral.AdmiralCode.Commands;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -15,10 +17,11 @@ public class Improvise() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, Targe
         int count = DynamicVars.Cards.IntValue;
         for (; count > 0; --count)
         {
-            CardModel? card = this.Owner.RunState.Rng.CombatCardSelection.NextItem<CardModel>((IEnumerable<CardModel>) PileType.Draw.GetPile(this.Owner).Cards);
+            CardModel? card = PileType.Draw.GetPile(this.Owner).Cards.ToList<CardModel>().StableShuffle<CardModel>(this.Owner.RunState.Rng.CombatCardSelection).FirstOrDefault<CardModel>();
             if (card == null)
-                return;
+                break;
             await CardPileCmd.Add(card, CannonCardPile.CannonPile);
+            await AdmiralCmd.LoadCannon(choiceContext, this.Owner, this, 1, 2);
         }
     }
 }

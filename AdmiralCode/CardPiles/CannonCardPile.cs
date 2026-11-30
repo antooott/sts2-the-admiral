@@ -18,6 +18,6 @@ public class CannonCardPile() : CustomPile(CannonPile)
 
     public override Vector2 GetTargetPosition(CardModel model, Vector2 size)
     {
-        return new Vector2(75, 765);
+        return new Vector2(75, 765); // this could dynamically update to be where the cannon is
     }
 }

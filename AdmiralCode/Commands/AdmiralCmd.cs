@@ -17,7 +17,7 @@ public static class AdmiralCmd
     Player summoner,
     AbstractModel? source,
     int loadAmount,
-    bool burningRounds = false)
+    int munitionType = 0)
   {
     var combatState = summoner.Creature.CombatState;
     ArgumentNullException.ThrowIfNull(combatState);
@@ -29,10 +29,7 @@ public static class AdmiralCmd
     if (existing is { IsAlive: true })
     {
       // await CreatureCmd.SetMaxAndCurrentHp(existing, 3);
-      if (burningRounds)
-        await PowerCmd.Apply<BurningRoundsPower>(ctx, existing, loadAmount, null, null);
-      else
-        await PowerCmd.Apply<GunpowderPower>(ctx, existing, loadAmount, null, null);
+      await LoadMunition(ctx, existing, loadAmount, munitionType);
       return existing;
     }
 
@@ -43,10 +40,7 @@ public static class AdmiralCmd
       ArgumentNullException.ThrowIfNull(existing);
       await CreatureCmd.SetMaxHp(existing, 3);
       await CreatureCmd.Heal(existing, 3, isReviving);
-      if (burningRounds)
-        await PowerCmd.Apply<BurningRoundsPower>(ctx, existing, loadAmount, null, null);
-      else
-        await PowerCmd.Apply<GunpowderPower>(ctx, existing, loadAmount, null, null);
+      await LoadMunition(ctx, existing, loadAmount, munitionType);
       return existing;
     }
     else
@@ -65,10 +59,7 @@ public static class AdmiralCmd
           .SetDelay(0.1);
       }
       await PowerCmd.Apply<CannonPower>(ctx, existing, 1M, null, null);
-      if (burningRounds)
-        await PowerCmd.Apply<BurningRoundsPower>(ctx, existing, loadAmount, null, null);
-      else
-        await PowerCmd.Apply<GunpowderPower>(ctx, existing, loadAmount, null, null);
+      await LoadMunition(ctx, existing, loadAmount, munitionType);
       node?.TrackBlockStatus(summoner.Creature);
       node?.SetIsInteractable(true, true);
     }
@@ -78,5 +69,21 @@ public static class AdmiralCmd
     await CreatureCmd.Heal(existing, 3, isReviving);
 
     return existing;
+  }
+
+  private static async Task LoadMunition(PlayerChoiceContext ctx, Creature existing, int loadAmount, int munitionType)
+  {
+    switch (munitionType)
+    {
+      case 0:
+        await PowerCmd.Apply<GunpowderPower>(ctx, existing, loadAmount, null, null);
+        break;
+      case 1:
+        await PowerCmd.Apply<BurningRoundsPower>(ctx, existing, loadAmount, null, null);
+        break;
+      case 2:
+        await PowerCmd.Apply<ImprovisedRoundsPower>(ctx, existing, loadAmount, null, null);
+        break;
+    }
   }
 }
