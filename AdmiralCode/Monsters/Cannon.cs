@@ -46,10 +46,17 @@ public sealed class Cannon : MonsterModel, ICustomModel
       IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
       foreach  (Creature target in targets)
         await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
-      while (this.Creature.HasPower<GunpowderPower>())
+      while (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<BurningRoundsPower>())
       {
         targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
         await FireMove(targets);
+        if (this.Creature.HasPower<BurningRoundsPower>())
+        {
+          await PowerCmd.Apply<BurnPower>(choiceContext, targets, 5M, this.Creature, null);
+          await PowerCmd.Decrement(this.Creature.GetPower<BurningRoundsPower>()!);
+        }
+        else
+          await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
         if (this.Creature.PetOwner!.HasPower<BreachPower>())
           await PowerCmd.Apply<VulnerablePower>(choiceContext, targets,1M, this.Creature, null);
         if (this.Creature.PetOwner!.HasPower<SuppressiveFirePower>())
@@ -71,6 +78,5 @@ public sealed class Cannon : MonsterModel, ICustomModel
       .WithHitFx("vfx/vfx_attack_slash") // no
       .Unpowered()
       .Execute(null);
-    await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
   }
 }

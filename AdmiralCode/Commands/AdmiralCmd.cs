@@ -16,7 +16,8 @@ public static class AdmiralCmd
     PlayerChoiceContext ctx,
     Player summoner,
     AbstractModel? source,
-    int gunpowderAmount)
+    int loadAmount,
+    bool burningRounds = false)
   {
     var combatState = summoner.Creature.CombatState;
     ArgumentNullException.ThrowIfNull(combatState);
@@ -28,7 +29,10 @@ public static class AdmiralCmd
     if (existing is { IsAlive: true })
     {
       // await CreatureCmd.SetMaxAndCurrentHp(existing, 3);
-      await PowerCmd.Apply<GunpowderPower>(ctx, existing, gunpowderAmount, null, null);
+      if (burningRounds)
+        await PowerCmd.Apply<BurningRoundsPower>(ctx, existing, loadAmount, null, null);
+      else
+        await PowerCmd.Apply<GunpowderPower>(ctx, existing, loadAmount, null, null);
       return existing;
     }
 
@@ -39,7 +43,10 @@ public static class AdmiralCmd
       ArgumentNullException.ThrowIfNull(existing);
       await CreatureCmd.SetMaxHp(existing, 3);
       await CreatureCmd.Heal(existing, 3, isReviving);
-      await PowerCmd.Apply<GunpowderPower>(ctx, existing!, gunpowderAmount, null, null);
+      if (burningRounds)
+        await PowerCmd.Apply<BurningRoundsPower>(ctx, existing, loadAmount, null, null);
+      else
+        await PowerCmd.Apply<GunpowderPower>(ctx, existing, loadAmount, null, null);
       return existing;
     }
     else
@@ -58,7 +65,10 @@ public static class AdmiralCmd
           .SetDelay(0.1);
       }
       await PowerCmd.Apply<CannonPower>(ctx, existing, 1M, null, null);
-      await PowerCmd.Apply<GunpowderPower>(ctx, existing, gunpowderAmount, null, null);
+      if (burningRounds)
+        await PowerCmd.Apply<BurningRoundsPower>(ctx, existing, loadAmount, null, null);
+      else
+        await PowerCmd.Apply<GunpowderPower>(ctx, existing, loadAmount, null, null);
       node?.TrackBlockStatus(summoner.Creature);
       node?.SetIsInteractable(true, true);
     }

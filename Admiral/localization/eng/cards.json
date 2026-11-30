@@ -144,6 +144,8 @@
   "ADMIRAL-BREACH.title": "Breach",
   "ADMIRAL-PLUNDER_PROFICIENCY.description": "The first [gold]Treasure[/gold] you play each turn plays twice.",
   "ADMIRAL-PLUNDER_PROFICIENCY.title": "Plunder Proficiency",
+  "ADMIRAL-BURNING_ROUNDS.description": "[gold]Load[/gold] {Load:diff()} [gold]Burning Rounds[/gold].",
+  "ADMIRAL-BURNING_ROUNDS.title": "Burning Rounds",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
