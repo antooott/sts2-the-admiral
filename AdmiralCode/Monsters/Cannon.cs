@@ -52,9 +52,9 @@ public sealed class Cannon : MonsterModel, ICustomModel
         await FireMove(targets);
         if (this.Creature.PetOwner!.HasPower<BreachPower>())
           await PowerCmd.Apply<VulnerablePower>(choiceContext, targets,1M, this.Creature, null);
-        if (this.Creature.PetOwner!.HasPower<SuppressionPower>())
+        if (this.Creature.PetOwner!.HasPower<SuppressiveFirePower>())
         {
-          Decimal amount = this.Creature.PetOwner!.Creature.GetPowerAmount<SuppressionPower>();
+          Decimal amount = this.Creature.PetOwner!.Creature.GetPowerAmount<SuppressiveFirePower>();
           await CreatureCmd.GainBlock(this.Creature.PetOwner!.Creature, amount, ValueProp.Unpowered, null);
         }
       }

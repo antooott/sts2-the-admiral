@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 
-public sealed class Rummage() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class Curiosity() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override void OnUpgrade() => AddKeyword(CardKeyword.Retain);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
