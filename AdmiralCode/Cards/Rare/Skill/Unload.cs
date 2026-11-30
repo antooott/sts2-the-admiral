@@ -1,7 +1,6 @@
 using Admiral.AdmiralCode.Commands;
 using Admiral.AdmiralCode.Powers;
 using Admiral.AdmiralCode.Variables;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -21,6 +20,5 @@ public sealed class Unload() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, T
         Creature cannon = await AdmiralCmd.LoadCannon(choiceContext, this.Owner, cardPlay.Card, DynamicVars["Load"].IntValue);
         if (DynamicVars["Load"].IntValue > 0)
             await cannon.Monster!.AfterPlayerTurnStart(choiceContext, cardPlay.Player);
-        await PowerCmd.Remove<GunpowderPower>(cannon);
     }
 }
