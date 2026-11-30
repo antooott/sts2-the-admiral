@@ -104,6 +104,8 @@
   "ADMIRAL-FAITHFUL_LOOTING.title": "Faithful Looting",
   "ADMIRAL-SUPPRESSIVE_FIRE.description": "Whenever you [gold]Fire[/gold] your [gold]Cannon[/gold], gain {SuppressionPower:diff()} [gold]Block[/gold].",
   "ADMIRAL-SUPPRESSIVE_FIRE.title": "Suppressive Fire",
+  "ADMIRAL-BOAST.description": "Deal {Damage:diff()} damage.\\n[gold]Prosper:[/gold] Gain {VigorPower:diff()} [gold]Vigor[/gold].",
+  "ADMIRAL-BOAST.title": "Boast",
 
   "ADMIRAL-DRAG_UNDER.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nThe next Attack you play deals {IfUpgraded:show:triple|double} damage and applies [gold]Doom[/gold] equal to damage dealt.",
   "ADMIRAL-DRAG_UNDER.title": "Drag Under",
