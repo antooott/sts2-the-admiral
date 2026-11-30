@@ -11,6 +11,7 @@ public sealed class SeaLegsPower : AdmiralPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+    protected override bool IsVisibleInternal => false;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>()];
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
