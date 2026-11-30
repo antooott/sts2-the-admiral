@@ -91,4 +91,15 @@ public sealed class Cannon : MonsterModel, ICustomModel
       .Unpowered()
       .Execute(null);
   }
+
+  public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented,
+    float deathAnimLength)
+  {
+    if (CustomPiles.GetCustomPile(this.Creature.PetOwner!.PlayerCombatState!, CannonCardPile.CannonPile) == null)
+      return;
+    foreach (CardModel card in CustomPiles.GetCustomPile(this.Creature.PetOwner!.PlayerCombatState!, CannonCardPile.CannonPile)!.Cards.ToList<CardModel>())
+    {
+      await CardPileCmd.Add(card, PileType.Discard);
+    }
+  }
 }
