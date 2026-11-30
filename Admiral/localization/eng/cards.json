@@ -129,6 +129,8 @@
   "ADMIRAL-SIFT.title": "Sift",
   "ADMIRAL-BATH_TIME.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold] for each other card in your [gold]Hand[/gold].",
   "ADMIRAL-BATH_TIME.title": "Bath Time",
+  "ADMIRAL-RUMMAGE.description": "Discard any number of cards, then draw that many.",
+  "ADMIRAL-RUMMAGE.title": "Rummage",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
