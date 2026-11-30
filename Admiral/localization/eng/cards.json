@@ -148,6 +148,8 @@
   "ADMIRAL-BURNING_ROUNDS.title": "Burning Rounds",
   "ADMIRAL-IMPROVISE.description": "[gold]Load[/gold] {Cards:diff()} cards from your deck.",
   "ADMIRAL-IMPROVISE.title": "Improvise",
+  "ADMIRAL-NOURISH.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nDeal {Damage:diff()} damage.\\nPermanently increase this card's [gold]Vigor[/gold] by {Increase:diff()}.",
+  "ADMIRAL-NOURISH.title": "Nourish",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
