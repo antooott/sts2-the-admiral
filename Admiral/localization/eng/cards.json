@@ -102,7 +102,7 @@
   "ADMIRAL-MUNCHIES.title": "Munchies",
   "ADMIRAL-FAITHFUL_LOOTING.description": "Draw {Cards:diff()} cards.\\nDiscard {Cards:diff()} cards. Increase this card's cost by 1.",
   "ADMIRAL-FAITHFUL_LOOTING.title": "Faithful Looting",
-  "ADMIRAL-SUPPRESSIVE_FIRE.description": "Whenever you [gold]Fire[/gold] your [gold]Cannon[/gold], gain {SuppressionPower:diff()} [gold]Block[/gold].",
+  "ADMIRAL-SUPPRESSIVE_FIRE.description": "Whenever you [gold]Fire[/gold] your [gold]Cannon[/gold], gain {SuppressiveFirePower:diff()} [gold]Block[/gold].",
   "ADMIRAL-SUPPRESSIVE_FIRE.title": "Suppressive Fire",
   "ADMIRAL-BOAST.description": "Deal {Damage:diff()} damage.\\n[gold]Prosper:[/gold] Gain {VigorPower:diff()} [gold]Vigor[/gold].",
   "ADMIRAL-BOAST.title": "Boast",
