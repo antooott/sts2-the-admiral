@@ -125,8 +125,8 @@
   "ADMIRAL-DESPERATE_STRIKE.title": "Desperate Strike",
   "ADMIRAL-SIFT.description": "Draw {Cards:diff()} cards. [gold]Exhaust[/gold] a card in your [gold]Hand[/gold].\\n[gold]Prosper:[/gold] Gain {energyPrefix:energyIcons(2)}.",
   "ADMIRAL-SIFT.title": "Sift",
-  "ADMIRAL-POTENTIAL.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold] for each other card in your [gold]Hand[/gold].",
-  "ADMIRAL-POTENTIAL.title": "Potential",
+  "ADMIRAL-BATH_TIME.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold] for each other card in your [gold]Hand[/gold].",
+  "ADMIRAL-BATH_TIME.title": "Bath Time",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
