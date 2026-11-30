@@ -146,6 +146,8 @@
   "ADMIRAL-PLUNDER_PROFICIENCY.title": "Plunder Proficiency",
   "ADMIRAL-BURNING_ROUNDS.description": "[gold]Load[/gold] {Load:diff()} [gold]Burning Rounds[/gold].",
   "ADMIRAL-BURNING_ROUNDS.title": "Burning Rounds",
+  "ADMIRAL-IMPROVISE.description": "improvise",
+  "ADMIRAL-IMPROVISE.title": "Improvise",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
