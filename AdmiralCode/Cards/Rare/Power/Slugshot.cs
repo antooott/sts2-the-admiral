@@ -7,12 +7,12 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Power;
 
-public sealed class Breach() : AdmiralCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class Slugshot() : AdmiralCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CannonPower>(), HoverTipFactory.FromPower<VulnerablePower>()];
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<BreachPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<SlugshotPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 }
