@@ -106,7 +106,7 @@
   "ADMIRAL-SUPPRESSIVE_FIRE.title": "Suppressive Fire",
   "ADMIRAL-BOAST.description": "Deal {Damage:diff()} damage.\\n[gold]Prosper:[/gold] Gain {VigorPower:diff()} [gold]Vigor[/gold].",
   "ADMIRAL-BOAST.title": "Boast",
-  "ADMIRAL-SEA_LEGS.description": "On even turns, gain {SeaLegsPower:diff()} [gold]Dexterity[/gold] this turn.\\n On odd turns, gain {SeaLegsPower:diff()} [gold]Strength[/gold] this turn.",
+  "ADMIRAL-SEA_LEGS.description": "On odd turns, gain {SeaLegsPower:diff()} [gold]Strength[/gold] this turn.\\nOn even turns, gain {SeaLegsPower:diff()} [gold]Dexterity[/gold] this turn.",
   "ADMIRAL-SEA_LEGS.title": "Sea Legs",
   "ADMIRAL-FIELD_EXPERIENCE.description": "Draw 1 card for each time you gained [gold]Vigor[/gold] this combat.",
   "ADMIRAL-FIELD_EXPERIENCE.title": "Field Experience",
