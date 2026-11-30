@@ -11,7 +11,7 @@ namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 public sealed class BurningRounds() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new LoadVar(2)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CannonPower>(), HoverTipFactory.FromPower<BurningRoundsPower>(), HoverTipFactory.FromPower<BurnPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurningRoundsPower>(), HoverTipFactory.FromPower<BurnPower>(), HoverTipFactory.FromPower<CannonPower>()];
     protected override void OnUpgrade() => this.DynamicVars["Load"].UpgradeValueBy(1);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

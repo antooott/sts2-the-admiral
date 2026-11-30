@@ -41,7 +41,7 @@ public sealed class Cannon : MonsterModel, ICustomModel
     if (this.Creature.CurrentHp < 3)
       await CreatureCmd.Heal(this.Creature, 3);
     if (player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive) != null &&
-        this.Creature.HasPower<GunpowderPower>())
+        (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<BurningRoundsPower>()))
     {
       IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
       foreach  (Creature target in targets)
