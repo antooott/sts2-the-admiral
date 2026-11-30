@@ -12,7 +12,7 @@ public class SeaLegs() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, Tar
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SeaLegsPower>(2M)];
     protected override void OnUpgrade() => this.DynamicVars["SeaLegsPower"].UpgradeValueBy(1M);
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<VulnerablePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<DexterityPower>()];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<SeaLegsPower>(choiceContext, this.Owner.Creature, DynamicVars["SeaLegsPower"].IntValue, this.Owner.Creature, this);
