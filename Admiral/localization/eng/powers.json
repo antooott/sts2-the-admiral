@@ -67,5 +67,8 @@
   "ADMIRAL-BREACH_POWER.title": "Breach",
   "ADMIRAL-SEA_LEGS_POWER.description": "On even turns, gain 1 [gold]Strength[/gold] this turn.\\n On odd turns, gain 1 [gold]Dexterity[/gold] this turn.",
   "ADMIRAL-SEA_LEGS_POWER.smartDescription": "On even turns, gain {Amount:abs()} [gold]Strength[/gold] this turn.\\n On odd turns, gain {Amount:abs()} [gold]Dexterity[/gold] this turn.",
-  "ADMIRAL-SEA_LEGS_POWER.title": "Sea Legs"
+  "ADMIRAL-SEA_LEGS_POWER.title": "Sea Legs",
+  "ADMIRAL-PLUNDER_PROFICIENCY_POWER.description": "The first [gold]Treasure[/gold] you play each turn plays twice.",
+  "ADMIRAL-PLUNDER_PROFICIENCY_POWER.smartDescription": "The first {Amount:plural:show:[gold]Treasure[/gold]|{Amount:abs()} [gold]Treasures[/gold]} you play each turn {Amount:plural:show:play|plays} twice.",
+  "ADMIRAL-PLUNDER_PROFICIENCY_POWER.title": "Plunder Proficiency"
 }

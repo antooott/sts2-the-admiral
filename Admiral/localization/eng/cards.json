@@ -142,6 +142,8 @@
   "ADMIRAL-CURIOSITY.title": "Curiosity",
   "ADMIRAL-BREACH.description": "Your [gold]Cannon Fire[/gold] applies [gold]Vulnerable[/gold].",
   "ADMIRAL-BREACH.title": "Breach",
+  "ADMIRAL-PLUNDER_PROFICIENCY.description": "The first [gold]Treasure[/gold] you play each turn plays twice.",
+  "ADMIRAL-PLUNDER_PROFICIENCY.title": "Plunder Proficiency",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
