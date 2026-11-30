@@ -108,6 +108,8 @@
   "ADMIRAL-BOAST.title": "Boast",
   "ADMIRAL-SEA_LEGS.description": "On even turns, gain {SeaLegsPower:diff()} [gold]Strength[/gold] this turn.\\n On odd turns, gain {SeaLegsPower:diff()} [gold]Dexterity[/gold] this turn.",
   "ADMIRAL-SEA_LEGS.title": "Sea Legs",
+  "ADMIRAL-FIELD_EXPERIENCE.description": "Draw 1 card for each time you gained [gold]Vigor[/gold] this combat.",
+  "ADMIRAL-FIELD_EXPERIENCE.title": "Field Experience",
 
   "ADMIRAL-DRAG_UNDER.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nThe next Attack you play deals {IfUpgraded:show:triple|double} damage and applies [gold]Doom[/gold] equal to damage dealt.",
   "ADMIRAL-DRAG_UNDER.title": "Drag Under",
