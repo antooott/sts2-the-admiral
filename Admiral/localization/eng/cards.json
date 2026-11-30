@@ -131,7 +131,7 @@
   "ADMIRAL-SIFT.title": "Sift",
   "ADMIRAL-BATH_TIME.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold] for each other card in your [gold]Hand[/gold].",
   "ADMIRAL-BATH_TIME.title": "Bath Time",
-  "ADMIRAL-CURIOSITY.description": "Discard any number of cards, then draw that many.",
+  "ADMIRAL-CURIOSITY.description": "Discard any number of cards, then draw that many.\\nReturn this card to your [gold]Hand[/gold].",
   "ADMIRAL-CURIOSITY.selectionScreenPrompt": "Choose any number of cards to replace.",
   "ADMIRAL-CURIOSITY.title": "Curiosity",
   "ADMIRAL-BREACH.description": "Your [gold]Cannon Fire[/gold] applies [gold]Vulnerable[/gold].",

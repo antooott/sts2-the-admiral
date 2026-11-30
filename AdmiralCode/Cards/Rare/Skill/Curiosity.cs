@@ -16,4 +16,11 @@ public sealed class Curiosity() : AdmiralCard(1, CardType.Skill, CardRarity.Rare
             return;
         await CardCmd.DiscardAndDraw(choiceContext, list, list.Count);
     }
+    protected override CardLocation GetResultLocationForCardPlay()
+    {
+        CardLocation locationForCardPlay = base.GetResultLocationForCardPlay();
+        if (locationForCardPlay.pileType == PileType.Discard)
+            locationForCardPlay.pileType = PileType.Hand;
+        return locationForCardPlay;
+    }
 }
