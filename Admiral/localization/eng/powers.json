@@ -61,5 +61,8 @@
   "ADMIRAL-MUNCHIES_POWER.title": "Munchies",
   "ADMIRAL-SUPPRESSION_POWER.description": "Whenever you [gold]Fire[/gold] your [gold]Cannon[/gold], gain 1 [gold]Block[/gold].",
   "ADMIRAL-SUPPRESSION_POWER.smartDescription": "Whenever you [gold]Fire[/gold] your [gold]Cannon[/gold], gain {Amount:abs()} [gold]Block[/gold].",
-  "ADMIRAL-SUPPRESSION_POWER.title": "Covering Fire"
+  "ADMIRAL-SUPPRESSION_POWER.title": "Covering Fire",
+  "ADMIRAL-BREACH_POWER.description": "Your [gold]Cannon Fire[/gold] applies [gold]Vulnerable[/gold].",
+  "ADMIRAL-BREACH_POWER.smartDescription": "Your [gold]Cannon Fire[/gold] applies [gold]Vulnerable[/gold].",
+  "ADMIRAL-BREACH_POWER.title": "Breach"
 }

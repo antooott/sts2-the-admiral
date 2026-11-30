@@ -133,6 +133,8 @@
   "ADMIRAL-BATH_TIME.title": "Bath Time",
   "ADMIRAL-RUMMAGE.description": "Discard any number of cards, then draw that many.",
   "ADMIRAL-RUMMAGE.title": "Rummage",
+  "ADMIRAL-BREACH.description": "Your [gold]Cannon Fire[/gold] applies [gold]Vulnerable[/gold].",
+  "ADMIRAL-BREACH.title": "Breach",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
