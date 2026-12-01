@@ -158,7 +158,7 @@
   "ADMIRAL-FLIP_AROUND.title": "Flip Around",
   "ADMIRAL-SEVEN_SEAS.description": "Deal {Damage:diff()} damage 7 times.\\n This card's cost is reduced by the total amount of [gold]Vigor[/gold] gained this combat.",
   "ADMIRAL-SEVEN_SEAS.title": "Seven Seas",
-  "ADMIRAL-FUNDAMENTALS.description": "Cards containing \"Strike\" deal {IsUpgraded:show:triple|double} damage.",
+  "ADMIRAL-FUNDAMENTALS.description": "Cards containing \"Strike\" deal {IfUpgraded:show:triple|double} damage.",
   "ADMIRAL-FUNDAMENTALS.title": "Fundamentals",
   "ADMIRAL-SECOND_NATURE.description": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] 1.",
   "ADMIRAL-SECOND_NATURE.title": "Second Nature",

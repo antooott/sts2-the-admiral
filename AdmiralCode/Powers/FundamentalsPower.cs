@@ -20,7 +20,6 @@ public class FundamentalsPower : AdmiralPower
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        return dealer != this.Owner && !this.Owner.Pets.Contains<Creature>(dealer!) || !props.IsPoweredAttack() || cardSource == null || cardPlay == null || !cardPlay.Card.Tags.Contains(CardTag.Strike) ? 1M : this.Amount;
+        return dealer != this.Owner && !this.Owner.Pets.Contains<Creature>(dealer!) || !props.IsPoweredAttack() || cardSource == null || !cardSource.Tags.Contains(CardTag.Strike) ? 1M : this.Amount;
     }
-
 }
