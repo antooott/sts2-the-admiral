@@ -82,5 +82,8 @@
   "ADMIRAL-FIND_OUT_POWER.title": "Find Out",
   "ADMIRAL-FUNDAMENTALS_POWER.description": "Cards containing \"Strike\" deal double damage.",
   "ADMIRAL-FUNDAMENTALS_POWER.smartDescription": "Cards containing \"Strike\" deal {Amount:abs()} times the damage.",
-  "ADMIRAL-FUNDAMENTALS_POWER.title": "Fundamentals"
+  "ADMIRAL-FUNDAMENTALS_POWER.title": "Fundamentals",
+  "ADMIRAL-SECOND_NATURE_POWER.description": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] 1.",
+  "ADMIRAL-SECOND_NATURE_POWER.smartDescription": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] {Amount:abs()}.",
+  "ADMIRAL-SECOND_NATURE_POWER.title": "Second Nature"
 }

@@ -158,6 +158,8 @@
   "ADMIRAL-SEVEN_SEAS.title": "Seven Seas",
   "ADMIRAL-FUNDAMENTALS.description": "Cards containing \"Strike\" deal {IsUpgraded:show:triple|double} damage.",
   "ADMIRAL-FUNDAMENTALS.title": "Fundamentals",
+  "ADMIRAL-SECOND_NATURE.description": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] 1.",
+  "ADMIRAL-SECOND_NATURE.title": "Second Nature",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
