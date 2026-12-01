@@ -116,6 +116,10 @@
   "ADMIRAL-UPPER_FLIPPER.title": "Upper Flipper",
   "ADMIRAL-HIGH_TIDE.description": "Apply {RiptidePower:diff()} [gold]Riptide[/gold], then double the amount on the target.",
   "ADMIRAL-HIGH_TIDE.title": "High Tide",
+  "ADMIRAL-MAELSTROM_STRIKE.description": "Deal {Damage:diff()} damage.\\Apply {RiptidePower:diff()} [gold]Riptide[/gold].",
+  "ADMIRAL-MAELSTROM_STRIKE.title": "Maelstrom Strike",
+  "ADMIRAL-REPUTATION.description": "Gain {Block:diff()} [gold]Block[/gold].\\[gold]Prosper[/gold]: Return this to your [gold]Hand[/gold].",
+  "ADMIRAL-REPUTATION.title": "Reputation",
 
   "ADMIRAL-DRAG_UNDER.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nThe next Attack you play deals {IfUpgraded:show:triple|double} damage and applies [gold]Doom[/gold] equal to damage dealt.",
   "ADMIRAL-DRAG_UNDER.title": "Drag Under",
