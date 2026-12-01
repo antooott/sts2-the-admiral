@@ -79,5 +79,8 @@
   "ADMIRAL-IMPROVISED_ROUNDS_POWER.title": "Improvised Rounds",
   "ADMIRAL-FIND_OUT_POWER.description": "Next turn, swap your [gold]Draw[/gold] and [gold]Discard[/gold] piles with your [gold]Exhaust[/gold] pile.",
   "ADMIRAL-FIND_OUT_POWER.smartDescription": "Next turn, swap your [gold]Draw[/gold] and [gold]Discard[/gold] piles with your [gold]Exhaust[/gold] pile.",
-  "ADMIRAL-FIND_OUT_POWER.title": "Find Out"
+  "ADMIRAL-FIND_OUT_POWER.title": "Find Out",
+  "ADMIRAL-FUNDAMENTALS_POWER.description": "Cards containing \"Strike\" deal double damage.",
+  "ADMIRAL-FUNDAMENTALS_POWER.smartDescription": "Cards containing \"Strike\" deal {Amount:abs()} times the damage.",
+  "ADMIRAL-FUNDAMENTALS_POWER.title": "Fundamentals"
 }
