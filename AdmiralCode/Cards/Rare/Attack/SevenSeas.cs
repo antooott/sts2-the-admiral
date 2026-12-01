@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Attack;
 
-public sealed class SevenSeas() : AdmiralCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public sealed class SevenSeas() : AdmiralCard(77, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
