@@ -160,6 +160,8 @@
   "ADMIRAL-FUNDAMENTALS.title": "Fundamentals",
   "ADMIRAL-SECOND_NATURE.description": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] 1.",
   "ADMIRAL-SECOND_NATURE.title": "Second Nature",
+  "ADMIRAL-RISING_WAVE.description": "At the start of your turn, gain 1 [gold]Vigor[/gold] per {VigorThreshold:diff()} [gold]Vigor[/gold] you already have.",
+  "ADMIRAL-RISING_WAVE.title": "Rising Wave",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",

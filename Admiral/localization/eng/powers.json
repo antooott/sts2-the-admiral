@@ -85,5 +85,8 @@
   "ADMIRAL-FUNDAMENTALS_POWER.title": "Fundamentals",
   "ADMIRAL-SECOND_NATURE_POWER.description": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] 1.",
   "ADMIRAL-SECOND_NATURE_POWER.smartDescription": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] {Amount:abs()}.",
-  "ADMIRAL-SECOND_NATURE_POWER.title": "Second Nature"
+  "ADMIRAL-SECOND_NATURE_POWER.title": "Second Nature",
+  "ADMIRAL-RISING_WAVE_POWER.description": "At the start of your turn, gain 1 [gold]Vigor[/gold] per 5 [gold]Vigor[/gold] you already have.",
+  "ADMIRAL-RISING_WAVE_POWER.smartDescription": "At the start of your turn, gain 1 [gold]Vigor[/gold] per {Amount:abs()} [gold]Vigor[/gold] you already have.",
+  "ADMIRAL-RISING_WAVE_POWER.title": "Rising Wave"
 }
