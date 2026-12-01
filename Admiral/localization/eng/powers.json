@@ -76,5 +76,8 @@
   "ADMIRAL-BURNING_ROUNDS_POWER.title": "Burning Rounds",
   "ADMIRAL-IMPROVISED_ROUNDS_POWER.description": "Improvised Ammuniton for your [gold]Cannon[/gold].",
   "ADMIRAL-IMPROVISED_ROUNDS_POWER.smartDescription": "Improvised Ammuniton for your [gold]Cannon[/gold].",
-  "ADMIRAL-IMPROVISED_ROUNDS_POWER.title": "Improvised Rounds"
+  "ADMIRAL-IMPROVISED_ROUNDS_POWER.title": "Improvised Rounds",
+  "ADMIRAL-FIND_OUT_POWER.description": "Next turn, swap your [gold]Draw[/gold] and [gold]Discard[/gold] piles with your [gold]Exhaust[/gold] pile.",
+  "ADMIRAL-FIND_OUT_POWER.smartDescription": "Next turn, swap your [gold]Draw[/gold] and [gold]Discard[/gold] piles with your [gold]Exhaust[/gold] pile.",
+  "ADMIRAL-FIND_OUT_POWER.title": "Find Out"
 }
