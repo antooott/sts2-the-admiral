@@ -88,5 +88,8 @@
   "ADMIRAL-SECOND_NATURE_POWER.title": "Second Nature",
   "ADMIRAL-RISING_WAVE_POWER.description": "At the start of your turn, gain 1 [gold]Vigor[/gold] per 5 [gold]Vigor[/gold] you already have.",
   "ADMIRAL-RISING_WAVE_POWER.smartDescription": "At the start of your turn, gain 1 [gold]Vigor[/gold] per {Amount:abs()} [gold]Vigor[/gold] you already have.",
-  "ADMIRAL-RISING_WAVE_POWER.title": "Rising Wave"
+  "ADMIRAL-RISING_WAVE_POWER.title": "Rising Wave",
+  "ADMIRAL-HARNESS_POWER.description": "harness power desc, silent",
+  "ADMIRAL-HARNESS_POWER.smartDescription": "harness power smart desc, silent",
+  "ADMIRAL-HARNESS_POWER.title": "Harness"
 }

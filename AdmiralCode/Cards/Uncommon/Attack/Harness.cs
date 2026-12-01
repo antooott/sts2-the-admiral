@@ -1,3 +1,4 @@
+using Admiral.AdmiralCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -7,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Attack;
 
-public class DummyStrike() : AdmiralCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class Harness() : AdmiralCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10M, ValueProp.Move)];
     protected override void OnUpgrade() => this.DynamicVars.Damage.UpgradeValueBy(4M);
@@ -21,10 +22,15 @@ public class DummyStrike() : AdmiralCard(1, CardType.Attack, CardRarity.Uncommon
             .Targeting(cardPlay.Target)
             .WithHitFx(VfxCmd.slashPath)
             .Execute(choiceContext);
-        CardModel? card = this.Owner.RunState.Rng.CombatCardSelection.NextItem<CardModel>((IEnumerable<CardModel>) PileType.Hand.GetPile(this.Owner).Cards.Where(c => c.Type == CardType.Attack));
-        if (card == null)
+    }
+    
+    public override async Task AfterCardExhausted(
+        PlayerChoiceContext choiceContext,
+        CardModel card,
+        bool causedByEthereal)
+    {
+        if (card != this || this.CombatState == null)
             return;
-        card.ModifyDamageAdditive(null, this.DynamicVars.Damage.BaseValue, ValueProp.Move, null, null, null);
-        // should be on exhaust
+        await PowerCmd.Apply<HarnessPower>(choiceContext, this.Owner.Creature, this.DynamicVars.Damage.PreviewValue, this.Owner.Creature, this, true);
     }
 }
