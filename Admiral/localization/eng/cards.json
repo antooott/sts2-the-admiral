@@ -154,6 +154,8 @@
   "ADMIRAL-THINK_ON_YOUR_FEET.title": "Think On Your Feet",
   "ADMIRAL-FLIP_AROUND.description": "Reduce the cost of cards in your [gold]Hand[/gold] by 1 this turn. They gain [gold]Exhaust[/gold]. At the start of next turn, swap your [gold]Draw[/gold] and [gold]Discard[/gold] piles with your [gold]Exhaust[/gold] pile.",
   "ADMIRAL-FLIP_AROUND.title": "Flip Around",
+  "ADMIRAL-SEVEN_SEAS.description": "Deal {Damage:diff()} damage 7 times.\\n This card's cost is reduced by the total amount of [gold]Vigor[/gold] gained this combat.",
+  "ADMIRAL-SEVEN_SEAS.title": "Seven Seas",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
