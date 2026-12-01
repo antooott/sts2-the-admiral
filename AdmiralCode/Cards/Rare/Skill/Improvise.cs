@@ -12,6 +12,7 @@ namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 public class Improvise() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(5)];
+    protected override void OnUpgrade() => this.DynamicVars.Cards.UpgradeValueBy(2);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         int count = DynamicVars.Cards.IntValue;
