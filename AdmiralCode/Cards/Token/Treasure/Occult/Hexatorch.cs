@@ -8,15 +8,14 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
-using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Cards.Token.Treasure.Occult;
 
 [Pool(typeof(TokenCardPool))]
-public sealed class Hexatorch() : AdmiralCard(1, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
+public sealed class Hexatorch() : AdmiralCard(1, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, AdmiralKeywords.Treasure];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BurnPower>(2)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, AdmiralKeywords.Treasure];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BurnPower>()];
     protected override void OnUpgrade() => DynamicVars["BurnPower"].UpgradeValueBy(2M);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
