@@ -48,8 +48,11 @@ public sealed class Cannon : MonsterModel, ICustomModel
         (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<BurningRoundsPower>()) || this.Creature.HasPower<ImprovisedRoundsPower>())
     {
       IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
-      foreach  (Creature target in targets)
-        await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
+      if (this.Creature.PetOwner!.HasPower<BreachPower>())
+      {
+        foreach  (Creature target in targets)
+          await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
+      }
       while (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<BurningRoundsPower>() || this.Creature.HasPower<ImprovisedRoundsPower>())
       {
         if (this.Creature.HasPower<ImprovisedRoundsPower>())
@@ -68,9 +71,13 @@ public sealed class Cannon : MonsterModel, ICustomModel
           await PowerCmd.Decrement(this.Creature.GetPower<BurningRoundsPower>()!);
         }
         else
+        {
           await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
-        if (this.Creature.PetOwner!.HasPower<BreachPower>())
+        }
+        if (this.Creature.PetOwner!.HasPower<SlugshotPower>())
+        {
           await PowerCmd.Apply<VulnerablePower>(choiceContext, targets,1M, this.Creature, null);
+        }
         if (this.Creature.PetOwner!.HasPower<SuppressiveFirePower>())
         {
           Decimal amount = this.Creature.PetOwner!.Creature.GetPowerAmount<SuppressiveFirePower>();
