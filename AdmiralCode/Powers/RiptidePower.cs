@@ -16,7 +16,7 @@ public sealed class RiptidePower : AdmiralPower
     public override PowerStackType StackType => PowerStackType.Counter;
 
     public override Color AmountLabelColor => PowerModel._normalAmountLabelColor;
-    private Boolean _tookDamageLastTurn = false;
+    private Boolean _tookDamageLastTurn = true;
 
     public override async Task AfterSideTurnStart(
         CombatSide side,
