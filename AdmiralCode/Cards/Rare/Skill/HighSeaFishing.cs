@@ -18,7 +18,7 @@ public sealed class HighSeaFishing() : AdmiralCard(0, CardType.Skill, CardRarity
     protected override bool ShouldGlowGoldInternal => this.HasBetterBait;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Scurvy", 2)];
     protected override void OnUpgrade() => this.DynamicVars["Scurvy"].UpgradeValueBy(-1);
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch), HoverTipFactory.FromCard<Scurvy>()];
     private List<string> _catchPool = ["Swordfish", "Whale", "Giant Squid"];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
