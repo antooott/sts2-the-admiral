@@ -52,7 +52,7 @@ public static class AdmiralCmd
 
       if (node != null && source is CardModel && playerNode != null)
       {
-        node.Position = playerNode.Position + new Vector2(250f, -75f);
+        node.Position = playerNode.Position  + new Vector2(200f, 50f);
         node.Modulate = Colors.Transparent;
         node.CreateTween()
           .TweenProperty(node, "modulate", Colors.White, 0.35)
