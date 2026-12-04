@@ -15,7 +15,7 @@ public class MomentumPower() : AdmiralPower
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier,
         CardModel? cardSource)
     {
-        if (this.Owner.Player == null || power is not VigorPower || this.Owner.Player != power.Owner.Player)
+        if (this.Owner.Player == null || this.Owner.Player != power.Owner.Player || power is not VigorPower || amount <= 0)
             return;
         await CardPileCmd.Draw(choiceContext, this.Amount, this.Owner.Player);
     }
