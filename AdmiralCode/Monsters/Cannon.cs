@@ -1,4 +1,5 @@
 using Admiral.AdmiralCode.CardPiles;
+using Admiral.AdmiralCode.Cards.Rare.Skill;
 using Admiral.AdmiralCode.Powers;
 using BaseLib.Abstracts;
 using BaseLib.Extensions;
@@ -44,17 +45,16 @@ public sealed class Cannon : MonsterModel, ICustomModel
       return;
     if (this.Creature.CurrentHp < 3)
       await CreatureCmd.Heal(this.Creature, 3);
-    if (player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive) != null &&
-        (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<BurningRoundsPower>()) || this.Creature.HasPower<ImprovisedRoundsPower>())
+    if (player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive) != null)
     {
-      IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
-      if (this.Creature.PetOwner!.HasPower<BreachPower>())
-      {
-        foreach  (Creature target in targets)
-          await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
-      }
       while (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<BurningRoundsPower>() || this.Creature.HasPower<ImprovisedRoundsPower>())
       {
+        IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
+        if (this.Creature.PetOwner!.HasPower<BreachPower>())
+        {
+          foreach  (Creature target in targets)
+            await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
+        }
         if (this.Creature.HasPower<ImprovisedRoundsPower>())
         {
           CardModel? card = CustomPiles.GetCustomPile(player.PlayerCombatState!, CannonCardPile.CannonPile)?.Cards.ToList<CardModel>().FirstOrDefault<CardModel>();
@@ -63,7 +63,6 @@ public sealed class Cannon : MonsterModel, ICustomModel
           await PowerCmd.Decrement(this.Creature.GetPower<ImprovisedRoundsPower>()!);
           continue;
         }
-        targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
         await FireMove(targets);
         if (this.Creature.HasPower<BurningRoundsPower>())
         {
