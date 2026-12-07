@@ -1,9 +1,12 @@
 {
   "ADMIRAL-SAIL.description": "At the start of your 4th turn, gain {Block:diff()} [gold]Block[/gold].",
   "ADMIRAL-SAIL.flavor": "Replace the boards, replace the nails,\\nreplace the crew, replace the sails...",
-  "ADMIRAL-PEPPERBOX.description": "At the start of combat, deal 2 damage to the leftmost enemy for each relic you have.",
+  "ADMIRAL-PEPPERBOX.description": "At the start of combat, deal {Damage:diff()} damage to the leftmost enemy for each relic you have.",
   "ADMIRAL-PEPPERBOX.flavor": "Gotta start with a bang!",
   "ADMIRAL-PEPPERBOX.title": "Pepperbox",
+  "ADMIRAL-DEVIL_FRUIT.description": "Whenever you gain [gold]Vigor[/gold], gain {StretchPower:diff()} [gold]Stretch[/gold].",
+  "ADMIRAL-DEVIL_FRUIT.flavor": "Yuck!",
+  "ADMIRAL-DEVIL_FRUIT.title": "Devil Fruit",
   "ADMIRAL-SAIL.title": "Sail",
   "SEA_GLASS.ADMIRAL.title": "Salty Glass"
 }
