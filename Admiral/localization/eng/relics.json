@@ -11,6 +11,9 @@
   "ADMIRAL-PEPPERBOX.description": "At the start of combat, deal {Damage:diff()} damage to the leftmost enemy for each relic you have.",
   "ADMIRAL-PEPPERBOX.flavor": "Gotta start with a bang!",
   "ADMIRAL-PEPPERBOX.title": "Pepperbox",
+  "ADMIRAL-DELAYED_SHIPMENT.description": "At the start of your 3rd turn, draw cards until your [gold]Hand[/gold] is full.",
+  "ADMIRAL-DELAYED_SHIPMENT.flavor": "It seems the opposition has seized our favorite trade route again.\\nThey don't ever learn their lesson.",
+  "ADMIRAL-DELAYED_SHIPMENT.title": "Delayed Shipment",
   
   "ADMIRAL-DEVIL_FRUIT.description": "Whenever you gain [gold]Vigor[/gold], gain {StretchPower:diff()} [gold]Stretch[/gold].",
   "ADMIRAL-DEVIL_FRUIT.flavor": "Yuck!",
