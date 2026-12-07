@@ -233,5 +233,7 @@
 
 
   "ADMIRAL-JOLLY_ROGER.description": "ALL players gain {VigorPower:diff()} [gold]Vigor[/gold].",
-  "ADMIRAL-JOLLY_ROGER.title": "Jolly Roger"
+  "ADMIRAL-JOLLY_ROGER.title": "Jolly Roger",
+  "ADMIRAL-ODYSSEY.description": "ALL players draw {Cards:diff()} cards.\\nAdd a [gold]Scurvy[/gold] into your [gold]Discard Pile[gold] for each player.",
+  "ADMIRAL-ODYSSEY.title": "Odyssey"
 }
