@@ -1,4 +1,6 @@
 {
+  "ADMIRAL-CHEAP_RUM.description": "Gain {Block:diff()} [gold]Block[/gold].\\nGain {VigorPower:diff()} [gold]Vigor[/gold].",
+  "ADMIRAL-CHEAP_RUM.title": "Cheap Rum",
   "ADMIRAL-POWDERFLASK.description": "[gold]Load[/gold] {Load:diff()}.",
   "ADMIRAL-POWDERFLASK.title": "Powderflask",
   "ADMIRAL-SARDINE_TIN.description": "Add 1 of each kind of [gold]Catch[/gold] to your [gold]Hand[/gold].",
