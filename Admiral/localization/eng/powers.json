@@ -91,5 +91,8 @@
   "ADMIRAL-RISING_WAVE_POWER.title": "Rising Wave",
   "ADMIRAL-HARNESS_POWER.description": "harness power desc, silent",
   "ADMIRAL-HARNESS_POWER.smartDescription": "harness power smart desc, silent",
-  "ADMIRAL-HARNESS_POWER.title": "Harness"
+  "ADMIRAL-HARNESS_POWER.title": "Harness",
+  "ADMIRAL-WHIRLPOOL_POWER.description": "ALL players' Attacks apply 1 [gold]Riptide[/gold].",
+  "ADMIRAL-WHIRLPOOL_POWER.smartDescription": "ALL players' Attacks apply {Amount:abs()} [gold]Riptide[/gold].",
+  "ADMIRAL-WHIRLPOOL_POWER.title": "Whirlpool"
 }
