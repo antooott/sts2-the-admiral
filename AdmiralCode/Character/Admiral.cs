@@ -18,7 +18,8 @@ public class Admiral : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Masculine;
-    public override int StartingHp => 70;
+    public override int StartingHp => 72;
+    public override int StartingGold => 109;
 
     public override IEnumerable<CardModel> StartingDeck =>
     [
