@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Skill;
 
-public class JollyRoger() : AdmiralCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AllAllies)
+public sealed class JollyRoger() : AdmiralCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AllAllies)
 {
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>(8M)];

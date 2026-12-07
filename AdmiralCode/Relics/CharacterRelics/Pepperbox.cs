@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Relics.CharacterRelics;
 
-public class Pepperbox : AdmiralRelic
+public sealed class Pepperbox : AdmiralRelic
 {
     public override RelicRarity Rarity => RelicRarity.Rare;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(2M, ValueProp.Unpowered)];

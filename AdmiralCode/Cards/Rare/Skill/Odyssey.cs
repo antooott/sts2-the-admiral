@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 
-public class Odyssey() : AdmiralCard(0, CardType.Skill, CardRarity.Rare, TargetType.AllAllies)
+public sealed class Odyssey() : AdmiralCard(0, CardType.Skill, CardRarity.Rare, TargetType.AllAllies)
 {
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];

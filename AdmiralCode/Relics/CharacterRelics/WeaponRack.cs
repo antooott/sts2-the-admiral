@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Relics.CharacterRelics;
 
-public class WeaponRack : AdmiralRelic
+public sealed class WeaponRack : AdmiralRelic
 {
     public override RelicRarity Rarity => RelicRarity.Common;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];

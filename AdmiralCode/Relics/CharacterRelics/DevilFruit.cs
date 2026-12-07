@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Relics.CharacterRelics;
 
-public class DevilFruit : AdmiralRelic
+public sealed class DevilFruit : AdmiralRelic
 {
     public override RelicRarity Rarity => RelicRarity.Shop;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StretchPower>(3M)];
