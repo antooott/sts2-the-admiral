@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Admiral.AdmiralCode.Potions;
 
-public class Powderflask : AdmiralPotion
+public sealed class Powderflask : AdmiralPotion
 {
     public override PotionRarity Rarity => PotionRarity.Uncommon;
     public override PotionUsage Usage => PotionUsage.CombatOnly;

@@ -19,7 +19,7 @@ public sealed class PondFishing() : AdmiralCard(1, CardType.Skill, CardRarity.Co
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move)];
     protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(3);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
-    private List<string> _catchPool = ["Wet Boot", "Guppy", "Piranha"];
+    private readonly List<string> _catchPool = ["Wet Boot", "Guppy", "Piranha"];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(this.Owner.Creature, this.DynamicVars.Block, cardPlay);
