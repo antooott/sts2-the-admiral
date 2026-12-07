@@ -229,5 +229,9 @@
   "ADMIRAL-HIDDEN_JEWEL.title": "Hidden Jewel",
 
   "ADMIRAL-SCURVY.description": "At the end of your turn, gain {Power:diff()} [gold]Frail[/gold], [gold]Weak[/gold] or [gold]Vulnerable[/gold] at random.",
-  "ADMIRAL-SCURVY.title": "Scurvy"
+  "ADMIRAL-SCURVY.title": "Scurvy",
+
+
+  "ADMIRAL-JOLLY_ROGER.description": "ALL players gain {VigorPower:diff()} [gold]Vigor[/gold].",
+  "ADMIRAL-JOLLY_ROGER.title": "Jolly Roger"
 }
