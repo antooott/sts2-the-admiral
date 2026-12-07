@@ -1,6 +1,6 @@
 {
   "ADMIRAL-SAIL.description": "At the start of your 4th turn, gain {Block:diff()} [gold]Block[/gold].",
-  "ADMIRAL-SAIL.flavor": "Replace the boards, replace the nails, replace te crew, replace the sails...",
+  "ADMIRAL-SAIL.flavor": "Replace the boards, replace the nails,\\nreplace the crew, replace the sails...",
   "ADMIRAL-SAIL.title": "Sail",
   "SEA_GLASS.ADMIRAL.title": "Salty Glass"
 }

@@ -14,7 +14,7 @@ public sealed class Sail : AdmiralRelic
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
     public override async Task AfterBlockCleared(Creature creature)
     {
-        if (creature != this.Owner.Creature || this.Owner.PlayerCombatState!.TurnNumber != 3)
+        if (creature != this.Owner.Creature || this.Owner.PlayerCombatState!.TurnNumber != 4)
             return;
         this.Flash();
         await CreatureCmd.GainBlock(this.Owner.Creature, this.DynamicVars.Block, null);
