@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Powers;
 
-public class CurrentPower : AdmiralPower
+public sealed class CurrentPower : AdmiralPower
 {
 
     public override PowerType Type => PowerType.Buff;

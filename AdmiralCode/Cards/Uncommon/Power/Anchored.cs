@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Power;
 
-public class Anchored() : AdmiralCard(-1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class Anchored() : AdmiralCard(-1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override void OnUpgrade() => this.AddKeyword(CardKeyword.Retain);
     protected override bool HasEnergyCostX => true;

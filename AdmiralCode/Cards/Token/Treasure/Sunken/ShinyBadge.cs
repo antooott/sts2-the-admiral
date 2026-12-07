@@ -13,7 +13,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace Admiral.AdmiralCode.Cards.Token.Treasure.Sunken;
 
 [Pool(typeof(TokenCardPool))]
-public class ShinyBadge() : AdmiralCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
+public sealed class ShinyBadge() : AdmiralCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DexterityPower>(4M)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, AdmiralKeywords.Treasure];

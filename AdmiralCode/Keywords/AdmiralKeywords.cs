@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 
 namespace Admiral.AdmiralCode.Keywords;
 
-public class AdmiralKeywords
+public static class AdmiralKeywords
 {
     [CustomEnum, KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Treasure;

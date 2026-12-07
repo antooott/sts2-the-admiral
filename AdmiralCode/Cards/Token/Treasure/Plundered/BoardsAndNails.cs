@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace Admiral.AdmiralCode.Cards.Token.Treasure.Plundered;
 
 [Pool(typeof(TokenCardPool))]
-public class BoardsAndNails() : AdmiralCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
+public sealed class BoardsAndNails() : AdmiralCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5M, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, AdmiralKeywords.Treasure];

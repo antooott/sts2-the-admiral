@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Power;
 
-public class Breach() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class Breach() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CannonPower>()];

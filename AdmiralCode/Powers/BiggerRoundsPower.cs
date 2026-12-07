@@ -3,7 +3,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 
 namespace Admiral.AdmiralCode.Powers;
 
-public class BiggerRoundsPower() : AdmiralPower
+public sealed class BiggerRoundsPower() : AdmiralPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;

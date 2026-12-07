@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Attack;
 
-public class Lighthouse() : AdmiralCard(3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class Lighthouse() : AdmiralCard(3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(13, ValueProp.Move), new BlockVar(13, ValueProp.Move)];
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);

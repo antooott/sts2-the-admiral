@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Powers;
 
-public class WayfarePower() : AdmiralPower
+public sealed class WayfarePower() : AdmiralPower
 {
     public override PowerType Type => PowerType.Buff;
 

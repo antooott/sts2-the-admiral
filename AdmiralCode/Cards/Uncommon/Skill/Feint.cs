@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Skill;
 
-public class Feint() : AdmiralCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class Feint() : AdmiralCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];

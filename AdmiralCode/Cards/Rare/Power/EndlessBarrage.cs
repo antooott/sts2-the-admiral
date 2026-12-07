@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Power;
 
-public class EndlessBarrage() : AdmiralCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public sealed class EndlessBarrage() : AdmiralCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new LoadVar(1)];
     protected override void OnUpgrade() => this.AddKeyword(CardKeyword.Retain);

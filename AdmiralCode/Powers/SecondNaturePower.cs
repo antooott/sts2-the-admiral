@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace Admiral.AdmiralCode.Powers;
 
-public class SecondNaturePower : AdmiralPower
+public sealed class SecondNaturePower : AdmiralPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;

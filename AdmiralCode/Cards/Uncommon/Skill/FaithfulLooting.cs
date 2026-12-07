@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Skill;
 
-public class FaithfulLooting() : AdmiralCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class FaithfulLooting() : AdmiralCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
     protected override void OnUpgrade() => this.DynamicVars.Cards.UpgradeValueBy(1);

@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace Admiral.AdmiralCode.Powers;
 
-public class MunchiesPower : AdmiralPower
+public sealed class MunchiesPower : AdmiralPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;

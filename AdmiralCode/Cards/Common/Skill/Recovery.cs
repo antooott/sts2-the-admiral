@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 
 namespace Admiral.AdmiralCode.Cards.Common.Skill;
 
-public class Recovery() : AdmiralCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class Recovery() : AdmiralCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("TreasureVar",1)];
     protected override void OnUpgrade() => this.DynamicVars["TreasureVar"].UpgradeValueBy(1);

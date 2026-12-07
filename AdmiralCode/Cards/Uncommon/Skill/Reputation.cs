@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Skill;
 
-public class Reputation() : AdmiralCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class Reputation() : AdmiralCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move)];
     protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(2);

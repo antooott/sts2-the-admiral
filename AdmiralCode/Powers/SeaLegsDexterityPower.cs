@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Powers;
 
-public class SeaLegsDexterityPower : TemporaryDexterityPower, ICustomModel
+public sealed class SeaLegsDexterityPower : TemporaryDexterityPower, ICustomModel
 {
 public override AbstractModel OriginModel => (AbstractModel) ModelDb.Card<SeaLegs>();
 }

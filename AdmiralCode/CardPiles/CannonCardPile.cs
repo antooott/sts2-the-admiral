@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.CardPiles;
 
-public class CannonCardPile() : CustomPile(CannonPile)
+public sealed class CannonCardPile() : CustomPile(CannonPile)
 {
     [CustomEnum]
     public static PileType CannonPile;

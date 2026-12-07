@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Power;
 
-public class SeaLegs() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class SeaLegs() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SeaLegsPower>(2M)];
     protected override void OnUpgrade() => this.DynamicVars["SeaLegsPower"].UpgradeValueBy(1M);

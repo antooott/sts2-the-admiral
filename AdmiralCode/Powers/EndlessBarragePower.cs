@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace Admiral.AdmiralCode.Powers;
 
-public class EndlessBarragePower() : AdmiralPower
+public sealed class EndlessBarragePower() : AdmiralPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;

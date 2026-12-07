@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 
-public class DustOffTheAntiquities() : AdmiralCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class DustOffTheAntiquities() : AdmiralCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);

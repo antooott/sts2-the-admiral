@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 namespace Admiral.AdmiralCode.Cards.Token.Treasure.Plundered;
 
 [Pool(typeof(TokenCardPool))]
-public class BorrowedPowder() : AdmiralCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
+public sealed class BorrowedPowder() : AdmiralCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new LoadVar(1)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, AdmiralKeywords.Treasure];

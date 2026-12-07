@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Power;
 
-public class SteadyFlow() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class SteadyFlow() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SteadyFlowPower>(3M)];
     protected override void OnUpgrade() => this.DynamicVars["SteadyFlowPower"].UpgradeValueBy(1M);

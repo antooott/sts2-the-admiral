@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Power;
 
-public class Momentum() : AdmiralCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class Momentum() : AdmiralCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];

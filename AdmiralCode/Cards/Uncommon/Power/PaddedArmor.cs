@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Power;
 
-public class PaddedArmor() : AdmiralCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class PaddedArmor() : AdmiralCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PaddedArmorPower>(6M)];
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);

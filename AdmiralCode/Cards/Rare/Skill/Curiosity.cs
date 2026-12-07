@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 
-public class Curiosity() : AdmiralCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class Curiosity() : AdmiralCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new EnergyVar(2)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];

@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Powers;
 
-public class AvianFormPower() : AdmiralPower, IMaxHandSizeModifier
+public sealed class AvianFormPower() : AdmiralPower, IMaxHandSizeModifier
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;

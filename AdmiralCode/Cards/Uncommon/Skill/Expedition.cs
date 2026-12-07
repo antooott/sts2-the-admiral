@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Skill;
 
-public class Expedition() : AdmiralCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class Expedition() : AdmiralCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
     protected override void OnUpgrade() => this.DynamicVars.Cards.UpgradeValueBy(1);

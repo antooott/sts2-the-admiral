@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 
 namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 
-public class Augury() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public sealed class Augury() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new ScryVar(3)];
     protected override void OnUpgrade() => this.DynamicVars["Scry"].UpgradeValueBy(2);

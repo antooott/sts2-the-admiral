@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Skill;
 
-public class TakeCover() : AdmiralCard(3, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class TakeCover() : AdmiralCard(3, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(10, ValueProp.Move), new LoadVar(2)];
     protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(4);

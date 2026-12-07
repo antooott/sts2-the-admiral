@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 namespace Admiral.AdmiralCode.Cards.Token.Treasure.Explored;
 
 [Pool(typeof(TokenCardPool))]
-public class Shortcut() : AdmiralCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
+public sealed class Shortcut() : AdmiralCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, AdmiralKeywords.Treasure];
