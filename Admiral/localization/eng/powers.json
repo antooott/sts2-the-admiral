@@ -94,5 +94,8 @@
   "ADMIRAL-HARNESS_POWER.title": "Harness",
   "ADMIRAL-WHIRLPOOL_POWER.description": "ALL players' Attacks apply 1 [gold]Riptide[/gold].",
   "ADMIRAL-WHIRLPOOL_POWER.smartDescription": "ALL players' Attacks apply {Amount:abs()} [gold]Riptide[/gold].",
-  "ADMIRAL-WHIRLPOOL_POWER.title": "Whirlpool"
+  "ADMIRAL-WHIRLPOOL_POWER.title": "Whirlpool",
+  "ADMIRAL-FATHOMLESS_POWER.description": "bombo",
+  "ADMIRAL-FATHOMLESS_POWER.smartDescription": "bombo smart",
+  "ADMIRAL-FATHOMLESS_POWER.title": "Fathomless"
 }

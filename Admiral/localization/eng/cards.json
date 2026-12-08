@@ -241,5 +241,7 @@
   "ADMIRAL-WHIRLPOOL.title": "Whirlpool",
   
   "ADMIRAL-DROWN.description": "Deal {Damage:diff()} damage twice.\\nApply [gold]Riptide[/gold] equal to damage dealt.",
-  "ADMIRAL-DROWN.title": "Drown"
+  "ADMIRAL-DROWN.title": "Drown",
+  "ADMIRAL-FATHOMLESS.description": "bombo enchantment",
+  "ADMIRAL-FATHOMLESS.title": "Fathomless"
 }
