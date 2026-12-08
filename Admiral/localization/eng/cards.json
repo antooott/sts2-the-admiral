@@ -230,8 +230,7 @@
 
   "ADMIRAL-SCURVY.description": "At the end of your turn, gain {Power:diff()} [gold]Frail[/gold], [gold]Weak[/gold] or [gold]Vulnerable[/gold] at random.",
   "ADMIRAL-SCURVY.title": "Scurvy",
-
-
+  
   "ADMIRAL-JOLLY_ROGER.description": "ALL players gain {VigorPower:diff()} [gold]Vigor[/gold].",
   "ADMIRAL-JOLLY_ROGER.title": "Jolly Roger",
   "ADMIRAL-FISH_BOOMERANG.description": "Deal {Damage:diff()} damage, then another player catches this.\\nIncrease this card's damage by {Increase:diff()} this turn.",
@@ -239,5 +238,8 @@
   "ADMIRAL-ODYSSEY.description": "ALL players draw {Cards:diff()} cards.\\nAdd a [gold]Scurvy[/gold] into your [gold]Discard Pile[/gold] for each player.",
   "ADMIRAL-ODYSSEY.title": "Odyssey",
   "ADMIRAL-WHIRLPOOL.description": "ALL players' Attacks apply 1 [gold]Riptide[/gold].",
-  "ADMIRAL-WHIRLPOOL.title": "Whirlpool"
+  "ADMIRAL-WHIRLPOOL.title": "Whirlpool",
+  
+  "ADMIRAL-DROWN.description": "Deal {Damage:diff()} damage twice.\\nApply [gold]Riptide[/gold] equal to damage dealt.",
+  "ADMIRAL-DROWN.title": "Drown"
 }
