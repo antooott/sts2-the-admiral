@@ -97,5 +97,8 @@
   "ADMIRAL-WHIRLPOOL_POWER.title": "Whirlpool",
   "ADMIRAL-FATHOMLESS_POWER.description": "At the end of combat, you may enchant a card with Vigorous 8.",
   "ADMIRAL-FATHOMLESS_POWER.smartDescription": "At the end of combat, you may enchant a card with Vigorous 8.",
-  "ADMIRAL-FATHOMLESS_POWER.title": "Fathomless"
+  "ADMIRAL-FATHOMLESS_POWER.title": "Fathomless",
+  "ADMIRAL-FISHING_TRIP_POWER.description": "At the start of your turn, add 1 [gold]Catch[/gold] to your Hand.",
+  "ADMIRAL-FISHING_TRIP_POWER.smartDescription": "At the start of your turn, add {Amount:abs()} {Amount:plural:[gold]Catch[/gold]|[gold]Catches[/gold]} to your [gold]Hand[/gold].",
+  "ADMIRAL-FISHING_TRIP_POWER.title": "Fishing Trip"
 }

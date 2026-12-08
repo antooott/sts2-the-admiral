@@ -239,6 +239,8 @@
   "ADMIRAL-ODYSSEY.title": "Odyssey",
   "ADMIRAL-WHIRLPOOL.description": "ALL players' Attacks apply 1 [gold]Riptide[/gold].",
   "ADMIRAL-WHIRLPOOL.title": "Whirlpool",
+  "ADMIRAL-FISHING_TRIP.description": "Next turn, ALL players add {FishingTripPower:diff()} random {FishingTripPower:plural:[gold]Catch[/gold]|[gold]Catches[/gold]} into their [gold]Hands[/gold].",
+  "ADMIRAL-FISHING_TRIP.title": "Fishing Trip",
   
   "ADMIRAL-DROWN.description": "Deal {Damage:diff()} damage twice.\\nApply [gold]Riptide[/gold] equal to damage dealt.",
   "ADMIRAL-DROWN.title": "Drown",
