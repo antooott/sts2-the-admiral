@@ -30,7 +30,7 @@ public sealed class EightVigorousEnchantmentReward(Player player) : CustomReward
   {
     get
     {
-      LocString description = new LocString("rewards_ui", "ADMIRAL-COMBAT_REWARD_CARD_ENCHANT");
+      LocString description = new LocString("gameplay_ui", "ADMIRAL-COMBAT_REWARD_CARD_ENCHANT");
       return description;
     }
   }

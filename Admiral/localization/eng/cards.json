@@ -242,6 +242,6 @@
   
   "ADMIRAL-DROWN.description": "Deal {Damage:diff()} damage twice.\\nApply [gold]Riptide[/gold] equal to damage dealt.",
   "ADMIRAL-DROWN.title": "Drown",
-  "ADMIRAL-FATHOMLESS.description": "bombo enchantment",
+  "ADMIRAL-FATHOMLESS.description": "At the end of combat, you may enchant a card with [purple]Vigorous[/purple] [blue]8[/blue].",
   "ADMIRAL-FATHOMLESS.title": "Fathomless"
 }
