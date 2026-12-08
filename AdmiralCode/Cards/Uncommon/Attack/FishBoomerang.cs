@@ -1,6 +1,7 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -49,6 +50,14 @@ public sealed class FishBoomerang() : AdmiralCard(1, CardType.Attack, CardRarity
         return locationForCardPlay;
     }
     
+    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        DamageVar damage = this.DynamicVars.Damage;
+        damage.BaseValue = damage.BaseValue - this.ExtraDamageFromPlays;
+        this.ExtraDamageFromPlays = 0M;
+        return base.AfterPlayerTurnStart(choiceContext, player);
+    }
+
     protected override void AfterDowngraded()
     {
         base.AfterDowngraded();

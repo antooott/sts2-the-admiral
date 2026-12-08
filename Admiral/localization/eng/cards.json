@@ -234,7 +234,7 @@
 
   "ADMIRAL-JOLLY_ROGER.description": "ALL players gain {VigorPower:diff()} [gold]Vigor[/gold].",
   "ADMIRAL-JOLLY_ROGER.title": "Jolly Roger",
-  "ADMIRAL-FISH_BOOMERANG.description": "Deal {Damage:diff()} damage, then pass this card to another player.\\nThis card deals 7 more damage for each time it has been played this turn.",
+  "ADMIRAL-FISH_BOOMERANG.description": "Deal {Damage:diff()} damage, then another player catches this.\\nIncrease this card's damage by {Increase:diff()} this turn.",
   "ADMIRAL-FISH_BOOMERANG.title": "Fish Boomerang",
   "ADMIRAL-ODYSSEY.description": "ALL players draw {Cards:diff()} cards.\\nAdd a [gold]Scurvy[/gold] into your [gold]Discard Pile[/gold] for each player.",
   "ADMIRAL-ODYSSEY.title": "Odyssey",
