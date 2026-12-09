@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 
-namespace Admiral.AdmiralCode.Relics.CharacterRelics;
+namespace Admiral.AdmiralCode.Relics.CharacterRelics.Shop;
 
 public sealed class DevilFruit : AdmiralRelic
 {

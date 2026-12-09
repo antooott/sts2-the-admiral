@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
-namespace Admiral.AdmiralCode.Relics.CharacterRelics;
+namespace Admiral.AdmiralCode.Relics.CharacterRelics.Rare;
 
 public sealed class DelayedShipment : AdmiralRelic
 {

@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
 
-namespace Admiral.AdmiralCode.Relics.CharacterRelics;
+namespace Admiral.AdmiralCode.Relics.CharacterRelics.Common;
 
 public sealed class WeaponRack : AdmiralRelic
 {
