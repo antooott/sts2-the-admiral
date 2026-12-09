@@ -17,12 +17,16 @@ public sealed class HappyFeetPower(): AdmiralPower
     private int _vigorAmount = 0;
     public override Task BeforeAttack(AttackCommand command)
     {
+        if (command.Attacker != this.Owner)
+            return Task.CompletedTask;
         _vigorAmount = this.Owner.GetPowerAmount<VigorPower>();
         return Task.CompletedTask;
     }
 
     public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
     {
+        if (command.Attacker != this.Owner)
+            return;
         await PowerCmd.Apply<VigorPower>(choiceContext, this.Owner, _vigorAmount, this.Owner, null);
         _vigorAmount = 0;
         await PowerCmd.Decrement(this);
