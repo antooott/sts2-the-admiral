@@ -18,6 +18,7 @@ public sealed class Improvise() : AdmiralCard(1, CardType.Skill, CardRarity.Rare
         int count = DynamicVars.Cards.IntValue;
         for (; count > 0; --count)
         {
+            await CardPileCmd.ShuffleIfNecessary(choiceContext, cardPlay.Player);
             CardModel? card = PileType.Draw.GetPile(this.Owner).Cards.ToList<CardModel>().StableShuffle<CardModel>(this.Owner.RunState.Rng.CombatCardSelection).FirstOrDefault<CardModel>();
             if (card == null)
                 break;
