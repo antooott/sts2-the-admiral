@@ -10,7 +10,7 @@ namespace Admiral.AdmiralCode.Cards.Rare.Power;
 
 public sealed class RisingWave() : AdmiralCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("VigorThreshold", 5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("VigorThreshold", 3)];
     protected override void OnUpgrade() => this.DynamicVars["VigorThreshold"].UpgradeValueBy(-1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
