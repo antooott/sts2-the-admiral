@@ -203,7 +203,7 @@
   "ADMIRAL-POWDER_KEG.title": "Powder Keg",
   "ADMIRAL-MAZALETH_FEATHER.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {RitualPower:diff()} [gold]Ritual[/gold].",
   "ADMIRAL-MAZALETH_FEATHER.title": "Mazaleth Feather",
-  "ADMIRAL-ARMS.description": "Play X random Attacks from your [gold]Draw Pile[/gold].",
+  "ADMIRAL-ARMS.description": "Play X{IfUpgraded:show:+1} random Attacks from your [gold]Draw Pile[/gold].",
   "ADMIRAL-ARMS.title": "Arms",
   "ADMIRAL-PROVISIONS.description": "Heal {Heal:diff()} HP.\\nGain {Block:diff()} [gold]Block[/gold].\\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
   "ADMIRAL-PROVISIONS.title": "Provisions",
