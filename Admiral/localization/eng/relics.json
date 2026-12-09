@@ -6,8 +6,10 @@
   "ADMIRAL-WEAPON_RACK.description": "At the start of your turn, gain [gold]Vigor[/gold] equal to the amount of Attacks in your [gold]Hand[/gold].",
   "ADMIRAL-WEAPON_RACK.flavor": "Armed to the beak.",
   "ADMIRAL-WEAPON_RACK.title": "Weapon Rack",
-  
-  
+
+  "ADMIRAL-LIFEBUOY.description": "wip",
+  "ADMIRAL-LIFEBUOY.flavor": "wip flavor",
+  "ADMIRAL-LIFEBUOY.title": "Lifebuoy",
   
   "ADMIRAL-SAIL.description": "At the start of your 4th turn, gain {Block:diff()} [gold]Block[/gold].",
   "ADMIRAL-SAIL.flavor": "Replace the boards, replace the nails,\\nreplace the crew, replace the sails...",
