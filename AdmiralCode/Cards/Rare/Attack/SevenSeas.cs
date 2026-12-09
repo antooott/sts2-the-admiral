@@ -39,7 +39,7 @@ public sealed class SevenSeas() : AdmiralCard(77, CardType.Attack, CardRarity.Ra
     {
         if (power is not VigorPower || power.Owner != this.Owner.Creature)
             return base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
-        this.ReduceCostBy(power.Amount);
+        this.ReduceCostBy((int) amount);
         return Task.CompletedTask;
     }
 
