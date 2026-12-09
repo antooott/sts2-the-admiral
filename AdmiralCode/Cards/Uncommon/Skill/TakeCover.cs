@@ -23,6 +23,6 @@ public sealed class TakeCover() : AdmiralCard(3, CardType.Skill, CardRarity.Unco
         int count = this.CombatState.Enemies.Count<Creature>((Func<Creature, bool>)(e => e.Monster != null && e.Monster.IntendsToAttack));
         for (; count > 0; --count)
             await CreatureCmd.GainBlock(this.Owner.Creature, this.DynamicVars.Block, cardPlay);
-        await AdmiralCmd.LoadCannon(choiceContext, this.Owner, cardPlay.Card, DynamicVars["Load"].IntValue);
+        await AdmiralCmd.LoadCannon(choiceContext, this.Owner, DynamicVars["Load"].IntValue, cardPlay.Card);
     }
 }

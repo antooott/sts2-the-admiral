@@ -15,8 +15,8 @@ public static class AdmiralCmd
   public static async Task<Creature> LoadCannon(
     PlayerChoiceContext ctx,
     Player summoner,
-    AbstractModel? source,
     int loadAmount,
+    AbstractModel? source,
     int munitionType = 0)
   {
     var combatState = summoner.Creature.CombatState;
@@ -43,26 +43,24 @@ public static class AdmiralCmd
       await LoadMunition(ctx, existing, loadAmount, munitionType);
       return existing;
     }
-    else
-    {
-      // non-existent; create
-      existing = await PlayerCmd.AddPet<Cannon>(summoner);
-      var node = NCombatRoom.Instance?.GetCreatureNode(existing);
-      var playerNode = NCombatRoom.Instance?.GetCreatureNode(summoner.Creature);
+    
+    // non-existent; create
+    existing = await PlayerCmd.AddPet<Cannon>(summoner);
+    var node = NCombatRoom.Instance?.GetCreatureNode(existing);
+    var playerNode = NCombatRoom.Instance?.GetCreatureNode(summoner.Creature);
 
-      if (node != null && source is CardModel && playerNode != null)
-      {
-        node.Position = playerNode.Position  + new Vector2(200f, 50f);
-        node.Modulate = Colors.Transparent;
-        node.CreateTween()
-          .TweenProperty(node, "modulate", Colors.White, 0.35)
-          .SetDelay(0.1);
-      }
-      await PowerCmd.Apply<CannonPower>(ctx, existing, 1M, null, null);
-      await LoadMunition(ctx, existing, loadAmount, munitionType);
-      node?.TrackBlockStatus(summoner.Creature);
-      node?.SetIsInteractable(true, true);
+    if (node != null && source is CardModel && playerNode != null)
+    {
+      node.Position = playerNode.Position  + new Vector2(200f, 50f);
+      node.Modulate = Colors.Transparent;
+      node.CreateTween()
+        .TweenProperty(node, "modulate", Colors.White, 0.35)
+        .SetDelay(0.1);
     }
+    await PowerCmd.Apply<CannonPower>(ctx, existing, 1M, null, null);
+    await LoadMunition(ctx, existing, loadAmount, munitionType);
+    node?.TrackBlockStatus(summoner.Creature);
+    node?.SetIsInteractable(true, true);
 
     ArgumentNullException.ThrowIfNull(existing);
     await CreatureCmd.SetMaxHp(existing, 3);

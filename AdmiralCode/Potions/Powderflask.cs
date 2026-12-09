@@ -19,6 +19,6 @@ public sealed class Powderflask : AdmiralPotion
     public override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CannonPower>()];
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {
-        await AdmiralCmd.LoadCannon(choiceContext, target!.Player!, this, DynamicVars["Load"].IntValue);
+        await AdmiralCmd.LoadCannon(choiceContext, target!.Player!, DynamicVars["Load"].IntValue, this);
     }
 }

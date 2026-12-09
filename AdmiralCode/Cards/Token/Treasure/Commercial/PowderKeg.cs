@@ -20,6 +20,6 @@ public sealed class PowderKeg() : AdmiralCard(1, CardType.Skill, CardRarity.Toke
     protected override void OnUpgrade() => this.DynamicVars["Load"].UpgradeValueBy(1);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await AdmiralCmd.LoadCannon(choiceContext, this.Owner, cardPlay.Card, DynamicVars["Load"].IntValue);
+        await AdmiralCmd.LoadCannon(choiceContext, this.Owner, DynamicVars["Load"].IntValue, cardPlay.Card);
     }
 }

@@ -17,7 +17,7 @@ public sealed class Unload() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, T
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CannonPower>()];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        Creature cannon = await AdmiralCmd.LoadCannon(choiceContext, this.Owner, cardPlay.Card, DynamicVars["Load"].IntValue);
+        Creature cannon = await AdmiralCmd.LoadCannon(choiceContext, this.Owner, DynamicVars["Load"].IntValue, cardPlay.Card);
         if (DynamicVars["Load"].IntValue > 0)
             await cannon.Monster!.AfterPlayerTurnStart(choiceContext, cardPlay.Player);
     }

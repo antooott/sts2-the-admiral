@@ -14,7 +14,7 @@ public sealed class SecondNaturePower : AdmiralPower
     {
         if (cardPlay.Player != this.Owner.Player || !cardPlay.Card.Tags.Contains(CardTag.Strike))
             return;
-        await AdmiralCmd.LoadCannon(choiceContext, this.Owner.Player, cardPlay.Card, 1);
+        await AdmiralCmd.LoadCannon(choiceContext, this.Owner.Player, 1, cardPlay.Card);
 
     }
 }

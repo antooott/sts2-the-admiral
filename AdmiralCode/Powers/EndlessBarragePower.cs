@@ -12,6 +12,6 @@ public sealed class EndlessBarragePower() : AdmiralPower
     public override async Task AfterPlayerTurnStartEarly(PlayerChoiceContext choiceContext, Player player)
     {
         if (this.Owner.Player != null && player == this.Owner.Player)
-            await AdmiralCmd.LoadCannon(choiceContext, this.Owner.Player, this, this.Amount);
+            await AdmiralCmd.LoadCannon(choiceContext, this.Owner.Player, this.Amount, this);
     }
 }

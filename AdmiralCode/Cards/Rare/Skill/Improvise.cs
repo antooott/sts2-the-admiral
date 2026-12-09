@@ -22,7 +22,7 @@ public sealed class Improvise() : AdmiralCard(1, CardType.Skill, CardRarity.Rare
             if (card == null)
                 break;
             await CardPileCmd.Add(card, CannonCardPile.CannonPile);
-            await AdmiralCmd.LoadCannon(choiceContext, this.Owner, this, 1, 2);
+            await AdmiralCmd.LoadCannon(choiceContext, this.Owner, 1, this, 2);
         }
     }
 }
