@@ -21,7 +21,7 @@ public sealed class WhirlpoolPower : AdmiralPower
         Creature target,
         CardModel? cardSource)
     {
-        if (dealer == null | !props.IsPoweredAttack_())
+        if (dealer?.Player == null || !props.IsPoweredAttack_())
             return;
         await PowerCmd.Apply<RiptidePower>(choiceContext, target, (Decimal) (this.Amount), this.Owner, null);
     }
