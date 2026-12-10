@@ -22,7 +22,7 @@ public sealed class AvianFormPower() : AdmiralPower, IMaxHandSizeModifier
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (target != this.Owner || !props.IsPoweredAttack())
+        if (target != this.Owner)
             return 1M;
         Decimal amount1 = this.DynamicVars["DamageDecrease"].BaseValue;
         return amount1;
