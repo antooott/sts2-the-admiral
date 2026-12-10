@@ -41,7 +41,7 @@ public sealed class Cannon : MonsterModel, ICustomModel
   
   public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
   {
-    if (!this.Creature.IsAlive || this.Creature.PetOwner == null)
+    if (player !=  this.Creature.PetOwner || !this.Creature.IsAlive || this.Creature.PetOwner == null)
       return;
     if (this.Creature.CurrentHp < 3)
       await CreatureCmd.Heal(this.Creature, 3);
