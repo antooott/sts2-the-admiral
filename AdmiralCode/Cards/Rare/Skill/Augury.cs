@@ -17,7 +17,7 @@ public sealed class Augury() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, T
     protected override IEnumerable<DynamicVar> CanonicalVars => [new ScryVar(3)];
     protected override void OnUpgrade() => this.DynamicVars["Scry"].UpgradeValueBy(2);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Treasure)];
-    private readonly List<string> _treasurePool = ["Sneckofang", "Mazaleth Feather", "Hexatorch"];
+    private readonly List<string> _treasurePool = ["Snecko Fang", "Mazaleth Feather", "Hexatorch"];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
