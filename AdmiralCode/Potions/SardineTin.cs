@@ -1,3 +1,6 @@
+using Admiral.AdmiralCode.Cards.Common.Skill;
+using Admiral.AdmiralCode.Cards.Rare.Skill;
+using Admiral.AdmiralCode.Cards.Uncommon.Skill;
 using Admiral.AdmiralCode.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,12 +20,9 @@ public sealed class SardineTin : AdmiralPotion
     public override PotionUsage Usage => PotionUsage.CombatOnly;
     public override TargetType TargetType => TargetType.AnyPlayer;
     public override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
-    private readonly List<string> _commonCatchPool = ["Wet Boot", "Guppy", "Piranha"];
-    private readonly List<string> _uncommonCatchPool = ["Jellyfish", "Seabass", "Lemon Grove"];
-    private readonly List<string> _rareCatchPool = ["Swordfish", "Whale", "Giant Squid"];
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {
-        List<List<string>> catchPools = [_commonCatchPool, _uncommonCatchPool, _rareCatchPool];
+        List<List<string>> catchPools = [PondFishing.CatchPool, CoastalFishing.CatchPool, HighSeaFishing.CatchPool];
         foreach (List<string> catchPool in catchPools)
         {
             CardModel? card = CardFactory.GetDistinctForCombat(this.Owner, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => catchPool.Contains(c.Title))), 1, this.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();

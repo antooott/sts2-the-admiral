@@ -1,3 +1,6 @@
+using Admiral.AdmiralCode.Cards.Common.Skill;
+using Admiral.AdmiralCode.Cards.Rare.Skill;
+using Admiral.AdmiralCode.Cards.Uncommon.Skill;
 using Admiral.AdmiralCode.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -16,12 +19,6 @@ public sealed class FishingTripPower : AdmiralPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
-    private readonly List<string> _catchPool = [
-        "Wet Boot", "Guppy", "Piranha",
-        "Jellyfish", "Seabass", "Lemon Grove",
-        "Swordfish", "Whale", "Giant Squid"
-    ];
-    
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         if (player != this.Owner.Player)
@@ -29,7 +26,7 @@ public sealed class FishingTripPower : AdmiralPower
         int count = this.Amount;
         for (; count > 0; count--)
         {
-            CardModel? card = CardFactory.GetDistinctForCombat(player, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => _catchPool.Contains(c.Title))), 1, player.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
+            CardModel? card = CardFactory.GetDistinctForCombat(player, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => PondFishing.CatchPool.Contains(c.Title) || CoastalFishing.CatchPool.Contains(c.Title) || HighSeaFishing.CatchPool.Contains(c.Title))), 1, player.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
             if (card == null)
                 return;
             await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, player);

@@ -20,7 +20,7 @@ public sealed class CoastalFishing() : AdmiralCard(1, CardType.Skill, CardRarity
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
     protected override void OnUpgrade() => this.DynamicVars.Cards.UpgradeValueBy(1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
-    private readonly List<string> _catchPool = ["Jellyfish", "Seabass", "Lemon Grove"];
+    public static readonly List<string> CatchPool = ["Jellyfish", "Seabass", "Lemon Grove"];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
@@ -31,7 +31,7 @@ public sealed class CoastalFishing() : AdmiralCard(1, CardType.Skill, CardRarity
         
         if (this.HasBetterBait)
         {
-            foreach (var catchCard in this._catchPool)
+            foreach (var catchCard in CatchPool)
             {
                 CardModel? card = CardFactory.GetDistinctForCombat(this.Owner, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => c.Title == catchCard)), 1, this.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
                 if (card != null)
@@ -40,7 +40,7 @@ public sealed class CoastalFishing() : AdmiralCard(1, CardType.Skill, CardRarity
         }
         else
         {
-            CardModel? card = CardFactory.GetDistinctForCombat(this.Owner, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => _catchPool.Contains(c.Title))), 1, this.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
+            CardModel? card = CardFactory.GetDistinctForCombat(this.Owner, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => CatchPool.Contains(c.Title))), 1, this.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
             if (card == null)
                 return;
             await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, this.Owner);
