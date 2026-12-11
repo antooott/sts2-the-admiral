@@ -1,5 +1,4 @@
 using Admiral.AdmiralCode.CardPiles;
-using Admiral.AdmiralCode.Cards.Rare.Skill;
 using Admiral.AdmiralCode.Powers;
 using BaseLib.Abstracts;
 using BaseLib.Extensions;
@@ -10,21 +9,19 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.ValueProps;
-using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace Admiral.AdmiralCode.Monsters;
 
-public sealed class Cannon : MonsterModel, ICustomModel
+public sealed class Cannon : CustomMonsterModel
 {
+  public override string? CustomVisualPath => "res://scenes/creature_visuals/admiral_cannon.tscn";
   private readonly Decimal _baseBlastDamage = 15;
   public static Vector2 MinOffset => new Vector2(150f, -75f);
   public static Vector2 MaxOffset => new Vector2(250f, -75f);

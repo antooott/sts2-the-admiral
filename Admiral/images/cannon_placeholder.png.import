@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqtmh84fu4c2b"
-path="res://.godot/imported/testsizeimage.png-2b36c0491693c817aa48985b56a6900e.ctex"
+uid="uid://bskwr08ogue4a"
+path="res://.godot/imported/cannon_placeholder.png-26c6261727a42e5901b2158d05c803b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Admiral/images/testsizeimage.png"
-dest_files=["res://.godot/imported/testsizeimage.png-2b36c0491693c817aa48985b56a6900e.ctex"]
+source_file="res://Admiral/images/cannon_placeholder.png"
+dest_files=["res://.godot/imported/cannon_placeholder.png-26c6261727a42e5901b2158d05c803b3.ctex"]
 
 [params]
 
