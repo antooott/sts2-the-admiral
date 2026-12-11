@@ -13,11 +13,13 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.ValueProps;
+using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace Admiral.AdmiralCode.Monsters;
 
@@ -82,12 +84,18 @@ public sealed class Cannon : MonsterModel, ICustomModel
           Decimal amount = this.Creature.PetOwner!.Creature.GetPowerAmount<SuppressiveFirePower>();
           await CreatureCmd.GainBlock(this.Creature.PetOwner!.Creature, amount, ValueProp.Unpowered, null);
         }
+        if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any())
+          break;
+        Log.Info("Repeating while loop in Cannon AfterPlayerTurnStart");
       }
     }
   }
   
   private async Task FireMove(IReadOnlyList<Creature> targets)
   {
+    Log.Info("Entered FireMove");
+    ArgumentNullException.ThrowIfNull(targets);
+    Log.Info("Attempting to fire");
     await DamageCmd.Attack((Decimal) _baseBlastDamage + this.Creature.PetOwner!.Creature.GetPowerAmount<BiggerRoundsPower>())
       .FromMonster((MonsterModel) this)
       .TargetingFiltered(targets)
@@ -96,6 +104,7 @@ public sealed class Cannon : MonsterModel, ICustomModel
       .WithHitFx("vfx/vfx_attack_slash") // no
       .Unpowered()
       .Execute(null);
+    Log.Info("Cannon has fired; leaving FireMove");
   }
 
   public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented,
