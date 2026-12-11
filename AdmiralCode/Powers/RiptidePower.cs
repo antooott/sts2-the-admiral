@@ -1,6 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -16,7 +17,7 @@ public sealed class RiptidePower : AdmiralPower
     public override PowerStackType StackType => PowerStackType.Counter;
 
     public override Color AmountLabelColor => PowerModel._normalAmountLabelColor;
-    private Boolean _tookDamageLastTurn = true;
+    private Boolean _strikedLastTurn = false;
 
     public override async Task AfterSideTurnStart(
         CombatSide side,
@@ -25,11 +26,11 @@ public sealed class RiptidePower : AdmiralPower
     {
         if (!participants.Contains<Creature>(this.Owner))
             return;
-        if (_tookDamageLastTurn)
+        if (_strikedLastTurn)
         {
-            await this.Trigger();
+            await this.Trigger(); 
         }
-        _tookDamageLastTurn = false;
+        _strikedLastTurn = false;
     }
     
     public async Task Trigger()
@@ -42,10 +43,9 @@ public sealed class RiptidePower : AdmiralPower
     public override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
         Creature? dealer, CardModel? cardSource)
     {
-        if (result.TotalDamage > 0 && CombatState.CurrentSide == CombatSide.Player)
-        {
-            _tookDamageLastTurn = true;
-        }
+        if (result.TotalDamage <= 0 || CombatState.CurrentSide != CombatSide.Player || cardSource == null || !cardSource.Tags.Contains(CardTag.Strike))
+            return Task.CompletedTask;
+        _strikedLastTurn = true;
         return Task.CompletedTask;
     }
 }
