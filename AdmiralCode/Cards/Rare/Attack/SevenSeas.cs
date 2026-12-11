@@ -37,7 +37,7 @@ public sealed class SevenSeas() : AdmiralCard(77, CardType.Attack, CardRarity.Ra
     public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier,
         CardModel? cardSource)
     {
-        if (power is not VigorPower || power.Owner != this.Owner.Creature)
+        if (power is not VigorPower || power.Amount <= 0 || power.Owner != this.Owner.Creature)
             return base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
         this.ReduceCostBy((int) amount);
         return Task.CompletedTask;
