@@ -18,11 +18,11 @@ public sealed class MaelstromStrike() : AdmiralCard(1, CardType.Attack, CardRari
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
+        await PowerCmd.Apply<RiptidePower>(choiceContext, cardPlay.Target, DynamicVars["RiptidePower"].IntValue, Owner.Creature, this);
         await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx(VfxCmd.slashPath)
             .Execute(choiceContext);
-        await PowerCmd.Apply<RiptidePower>(choiceContext, cardPlay.Target, DynamicVars["RiptidePower"].IntValue, Owner.Creature, this);
     }
 }

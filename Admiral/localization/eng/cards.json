@@ -116,7 +116,7 @@
   "ADMIRAL-UPPER_FLIPPER.title": "Upper Flipper",
   "ADMIRAL-HIGH_TIDE.description": "Apply {RiptidePower:diff()} [gold]Riptide[/gold], then double the amount on the target.",
   "ADMIRAL-HIGH_TIDE.title": "High Tide",
-  "ADMIRAL-MAELSTROM_STRIKE.description": "Deal {Damage:diff()} damage.\\nApply {RiptidePower:diff()} [gold]Riptide[/gold].",
+  "ADMIRAL-MAELSTROM_STRIKE.description": "Apply {RiptidePower:diff()} [gold]Riptide[/gold].\\nDeal {Damage:diff()} damage.",
   "ADMIRAL-MAELSTROM_STRIKE.title": "Maelstrom Strike",
   "ADMIRAL-REPUTATION.description": "Gain {Block:diff()} [gold]Block[/gold].\\n[gold]Prosper[/gold]: Return this to your [gold]Hand[/gold].",
   "ADMIRAL-REPUTATION.title": "Reputation",
