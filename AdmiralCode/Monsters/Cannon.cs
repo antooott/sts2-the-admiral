@@ -60,6 +60,8 @@ public sealed class Cannon : CustomMonsterModel
           if (card != null)
             await CardCmd.AutoPlay(choiceContext, card, null);
           await PowerCmd.Decrement(this.Creature.GetPower<ImprovisedRoundsPower>()!);
+          if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any())
+            break;
           continue;
         }
         await FireMove(targets);
