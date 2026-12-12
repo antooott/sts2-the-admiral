@@ -13,6 +13,7 @@ namespace Admiral.AdmiralCode.Relics.StarterRelic;
 
 public sealed class Starter1 : AdmiralRelic
 {
+    public override RelicModel GetUpgradeReplacement() => ModelDb.Relic<StarterUpgrade>();
     public override RelicRarity Rarity => RelicRarity.Starter;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7M, ValueProp.Unpowered)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<VigorPower>()];

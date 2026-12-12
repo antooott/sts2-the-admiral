@@ -2,6 +2,9 @@
   "ADMIRAL-STARTER1.description": "The first time you gain [gold]Vigor[/gold] each combat, gain {Block:diff()} [gold]Block[/gold].",
   "ADMIRAL-STARTER1.flavor": "flavor mmm",
   "ADMIRAL-STARTER1.title": "Starter1",
+  "ADMIRAL-STARTER_UPGRADE.description": "The first time you gain [gold]Vigor[/gold] each combat, gain {Block:diff()} [gold]Block[/gold].\\nWhenever you gain [gold]Vigor[/gold], gain {RepeatableBlock:diff()} [gold]Block[/gold].",
+  "ADMIRAL-STARTER_UPGRADE.flavor": "mmmmmm more flavor mmmm",
+  "ADMIRAL-STARTER_UPGRADE.title": "StarterUpgrade",
   
   "ADMIRAL-WEAPON_RACK.description": "At the start of your turn, gain [gold]Vigor[/gold] equal to the amount of Attacks in your [gold]Hand[/gold].",
   "ADMIRAL-WEAPON_RACK.flavor": "Armed to the beak.",
