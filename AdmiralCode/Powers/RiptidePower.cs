@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -18,7 +19,6 @@ public sealed class RiptidePower : AdmiralPower
 
     public override Color AmountLabelColor => PowerModel._normalAmountLabelColor;
     private Boolean _strikedLastTurn = false;
-
     public override async Task AfterSideTurnStart(
         CombatSide side,
         IReadOnlyList<Creature> participants,
@@ -31,6 +31,7 @@ public sealed class RiptidePower : AdmiralPower
             await this.Trigger(); 
         }
         _strikedLastTurn = false;
+        StopPulsing();
     }
     
     public async Task Trigger()
@@ -46,6 +47,7 @@ public sealed class RiptidePower : AdmiralPower
         if (result.TotalDamage <= 0 || CombatState.CurrentSide != CombatSide.Player || cardSource == null || !cardSource.Tags.Contains(CardTag.Strike))
             return Task.CompletedTask;
         _strikedLastTurn = true;
+        StartPulsing();
         return Task.CompletedTask;
     }
 }
