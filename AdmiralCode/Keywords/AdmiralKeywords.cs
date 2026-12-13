@@ -14,4 +14,7 @@ public static class AdmiralKeywords
 
     [CustomEnum]
     public static StaticHoverTip Prosper;
+
+    [CustomEnum]
+    public static StaticHoverTip LoadCardsHoverTip;
 }
