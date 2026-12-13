@@ -8,6 +8,6 @@ namespace Admiral.AdmiralCode.Cards.Token.Catch.Pond;
 [Pool(typeof(TokenCardPool))]
 public sealed class WetBoot() : AdmiralCard(1, CardType.Skill, CardRarity.Token, TargetType.None)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, AdmiralKeywords.Catch];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust, AdmiralKeywords.Catch];
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);
 }
