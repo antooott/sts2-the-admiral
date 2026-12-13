@@ -60,8 +60,13 @@ public sealed class Cannon : CustomMonsterModel
           if (card != null)
             await CardCmd.AutoPlay(choiceContext, card, null);
           await PowerCmd.Decrement(this.Creature.GetPower<ImprovisedRoundsPower>()!);
-          if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any())
+          if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
+          {
+            await PowerCmd.Remove<GunpowderPower>(this.Creature);
+            await PowerCmd.Remove<BurningRoundsPower>(this.Creature);
+            await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
             break;
+          }
           continue;
         }
         await FireMove(targets);
@@ -83,8 +88,14 @@ public sealed class Cannon : CustomMonsterModel
           Decimal amount = this.Creature.PetOwner!.Creature.GetPowerAmount<SuppressiveFirePower>();
           await CreatureCmd.GainBlock(this.Creature.PetOwner!.Creature, amount, ValueProp.Unpowered, null);
         }
-        if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any())
+
+        if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
+        {
+          await PowerCmd.Remove<GunpowderPower>(this.Creature);
+          await PowerCmd.Remove<BurningRoundsPower>(this.Creature);
+          await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
           break;
+        }
         Log.Info("Repeating while loop in Cannon AfterPlayerTurnStart");
       }
     }
