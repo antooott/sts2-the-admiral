@@ -98,7 +98,7 @@
   "ADMIRAL-LIGHTHOUSE.title": "Lighthouse",
   "ADMIRAL-FEINT.description": "Draw 1 card. If you draw an Attack, play it.",
   "ADMIRAL-FEINT.title": "Feint",
-  "ADMIRAL-MUNCHIES.description": "The first time you play a [gold]Catch[/gold] each turn, gain {energyPrefix:energyIcons(1)}.",
+  "ADMIRAL-MUNCHIES.description": "Add Pond Fishing into your [gold]Draw Pile[/gold].\\nThe first time you play a [gold]Catch[/gold] each turn, gain {energyPrefix:energyIcons(1)}.",
   "ADMIRAL-MUNCHIES.title": "Munchies",
   "ADMIRAL-FAITHFUL_LOOTING.description": "Draw {Cards:diff()} cards.\\nDiscard {Cards:diff()} cards. Increase this card's cost by 1.",
   "ADMIRAL-FAITHFUL_LOOTING.title": "Faithful Looting",
