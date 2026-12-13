@@ -39,7 +39,7 @@ public sealed class FishBoomerang() : AdmiralCard(1, CardType.Attack, CardRarity
     
     public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        this.DynamicVars.Cards.BaseValue = 0;
+        this.DynamicVars.Cards.BaseValue = 1;
         return base.AfterPlayerTurnStart(choiceContext, player);
     }
 
