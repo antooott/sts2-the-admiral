@@ -49,7 +49,7 @@ public static class AdmiralCmd
     var node = NCombatRoom.Instance?.GetCreatureNode(existing);
     var playerNode = NCombatRoom.Instance?.GetCreatureNode(summoner.Creature);
 
-    if (node != null && source is CardModel && playerNode != null)
+    if (node != null && playerNode != null)
     {
       node.Position = playerNode.Position  + new Vector2(200f, 50f);
       node.Modulate = Colors.Transparent;
