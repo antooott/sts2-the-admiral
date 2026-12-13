@@ -1,11 +1,11 @@
 {
   "ADMIRAL-RIPTIDE_POWER.description": "Creatures with Riptide lose HP at the start of their turn.",
-  "ADMIRAL-RIPTIDE_POWER.smartDescription": "At the start of {OnPlayer:your turn, lose|its turn, loses} [blue]{Amount}[/blue] HP if {OnPlayer:you were|it was} hit by a card containg \"Strike\" last turn.",
+  "ADMIRAL-RIPTIDE_POWER.smartDescription": "At the start of {OnPlayer:your turn, lose|its turn, loses} [blue]{Amount}[/blue] HP if {OnPlayer:you were|it was} hit by a card containing \"Strike\" last turn.",
   "ADMIRAL-RIPTIDE_POWER.title": "Riptide",
   "ADMIRAL-CURRENT_POWER.description": "Your next attack applies an amount of [gold]Riptide[/gold].",
   "ADMIRAL-CURRENT_POWER.smartDescription": "Your next attack applies an amount of [gold]Riptide[/gold].",
   "ADMIRAL-CURRENT_POWER.title": "Current",
-  "ADMIRAL-DRAG_UNDER_POWER.description": "Your next attack deals more damage and applies an equal amout of [gold]Doom[/gold]",
+  "ADMIRAL-DRAG_UNDER_POWER.description": "todo",
   "ADMIRAL-DRAG_UNDER_POWER.smartDescription": "ts boutta blow",
   "ADMIRAL-DRAG_UNDER_POWER.title": "Drag Under",
   "ADMIRAL-AVIAN_FORM_POWER.description": "avian form desc",
