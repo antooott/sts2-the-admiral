@@ -60,40 +60,31 @@ public sealed class RiptidePower : AdmiralPower
     
     private void ReloadIcon()
     {
-        Log.Info("getting statedisplay field");
-        //cache ts
         FieldInfo? stateDisplayFieldInfo = typeof(NCreature).GetField("_stateDisplay", BindingFlags.NonPublic | BindingFlags.Instance);
         if (stateDisplayFieldInfo == null) return;
         
         object? stateDisplay = stateDisplayFieldInfo.GetValue(NCombatRoom.Instance!.GetCreatureNode(Owner));
         if (stateDisplay == null) return;
         
-        Log.Info("getting powercontainer field");
         FieldInfo? powerContainerFieldInfo = typeof(NCreatureStateDisplay).GetField("_powerContainer", BindingFlags.NonPublic | BindingFlags.Instance);
         if (powerContainerFieldInfo == null) return;
         
         object? powerContainer = powerContainerFieldInfo.GetValue((NCreatureStateDisplay) stateDisplay);
         if (powerContainer == null) return;
         
-        Log.Info("getting powernodes field");
         FieldInfo? powerNodesFieldInfo = typeof(NPowerContainer).GetField("_powerNodes", BindingFlags.NonPublic | BindingFlags.Instance);
         if (powerNodesFieldInfo == null) return;
         
         object? powerNodes = powerNodesFieldInfo.GetValue((NPowerContainer) powerContainer);
         if (powerNodes == null) return;
         
-        Log.Info("attempt iterating over powerNodes");
         {
             foreach (NPower powerNode in (IEnumerable<NPower>) powerNodes)
             {
-                Log.Info("checking NPower...");
                 if (powerNode.Model != this) continue;
-                Log.Info("found the right NPower...");
                 MethodInfo? privateMethod = typeof(NPower).GetMethod("Reload", BindingFlags.NonPublic | BindingFlags.Instance);
                 if (privateMethod == null) continue;
-                Log.Info("found the private method!");
                 privateMethod.Invoke(powerNode, []);
-                Log.Info("invoked the private method!");
                 break;
             }
         }

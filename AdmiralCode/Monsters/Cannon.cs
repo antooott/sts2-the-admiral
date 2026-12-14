@@ -40,6 +40,11 @@ public sealed class Cannon : CustomMonsterModel
   
   public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
   {
+    await this.FiringLogic(choiceContext, player);
+  }
+
+  public async Task FiringLogic(PlayerChoiceContext choiceContext, Player player)
+  {
     if (player !=  this.Creature.PetOwner || !this.Creature.IsAlive || this.Creature.PetOwner == null)
       return;
     if (this.Creature.CurrentHp < 3)
