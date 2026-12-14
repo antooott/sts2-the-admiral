@@ -59,7 +59,11 @@ public sealed class Cannon : CustomMonsterModel
           CardModel? card = CustomPiles.GetCustomPile(player.PlayerCombatState!, CannonCardPile.CannonPile)?.Cards.ToList<CardModel>().FirstOrDefault<CardModel>();
           if (card != null)
             await CardCmd.AutoPlay(choiceContext, card, null);
-          await PowerCmd.Decrement(this.Creature.GetPower<ImprovisedRoundsPower>()!);
+          // mightve been removed during autoplay
+          if (this.Creature.HasPower<ImprovisedRoundsPower>())
+          {
+            await PowerCmd.Decrement(this.Creature.GetPower<ImprovisedRoundsPower>()!);
+          }
           if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
           {
             await PowerCmd.Remove<GunpowderPower>(this.Creature);
