@@ -1,9 +1,9 @@
 {
   "id": "Admiral",
-  "name": "Admiral",
-  "author": "antooott, mago",
-  "description": "Slay the Spire 2 character mod created from a template for use with BaseLib",
-  "version": "v0.0.0",
+  "name": "The Admiral",
+  "author": "antooott + Prrfgoul",
+  "description": "WIP Character Mod for Slay the Spire 2.",
+  "version": "v0.0.1",
   "has_pck": true,
   "has_dll": true,
   "min_game_version": "0.105.0",
