@@ -26,16 +26,8 @@ public sealed class HighSeaFishing() : AdmiralCard(0, CardType.Skill, CardRarity
         for(; scurvyCount > 0; scurvyCount--)
             CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat((CardModel) this.CombatState!.CreateCard<Scurvy>(this.Owner), PileType.Discard, this.Owner));
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
-        if (this.HasBetterBait)
-        {
-            foreach (var catchCard in CatchPool)
-            {
-                CardModel? card = CardFactory.GetDistinctForCombat(this.Owner, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => c.Title == catchCard)), 1, this.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
-                if (card != null)
-                    await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, this.Owner);
-            }
-        }
-        else
+        int catches = 1 + this.Owner.Creature.GetPowerAmount<BetterBaitPower>();
+        for (; catches > 0; --catches)
         {
             CardModel? card = CardFactory.GetDistinctForCombat(this.Owner, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => CatchPool.Contains(c.Title))), 1, this.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
             if (card == null)

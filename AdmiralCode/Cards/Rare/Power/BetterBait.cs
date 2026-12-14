@@ -15,6 +15,6 @@ public sealed class BetterBait() : AdmiralCard(1, CardType.Power, CardRarity.Rar
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<BetterBaitPower>(choiceContext, this.Owner.Creature,
-            1M, this.Owner.Creature, (CardModel)this);
+            2M, this.Owner.Creature, (CardModel)this);
     }
 }
