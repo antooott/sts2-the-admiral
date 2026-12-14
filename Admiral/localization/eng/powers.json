@@ -81,7 +81,7 @@
   "ADMIRAL-FIND_OUT_POWER.smartDescription": "Next turn, swap your [gold]Draw[/gold] and [gold]Discard[/gold] piles with your [gold]Exhaust[/gold] pile.",
   "ADMIRAL-FIND_OUT_POWER.title": "Find Out",
   "ADMIRAL-FUNDAMENTALS_POWER.description": "Cards containing \"Strike\" deal double damage.",
-  "ADMIRAL-FUNDAMENTALS_POWER.smartDescription": "Cards containing \"Strike\" deal {Amount:abs()} times the damage.",
+  "ADMIRAL-FUNDAMENTALS_POWER.smartDescription": "Cards containing \"Strike\" deal [blue]{Amount:abs()}[/blue] times the damage.",
   "ADMIRAL-FUNDAMENTALS_POWER.title": "Fundamentals",
   "ADMIRAL-SECOND_NATURE_POWER.description": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] 1.",
   "ADMIRAL-SECOND_NATURE_POWER.smartDescription": "Whenever you play a card containing \"Strike\", [gold]Load[/gold] {Amount:abs()}.",
