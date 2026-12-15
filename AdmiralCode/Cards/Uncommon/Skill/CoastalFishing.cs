@@ -25,9 +25,8 @@ public sealed class CoastalFishing() : AdmiralCard(1, CardType.Skill, CardRarity
     {
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
         int selectCount = Math.Min(this.DynamicVars.Cards.IntValue, CardPile.MaxCardsInHand - PileType.Hand.GetPile(this.Owner).Cards.Count);
-        if (selectCount <= 0)
-            return; // TODO
-        await CardPileCmd.Add(await CardSelectCmd.FromCombatPile(choiceContext, PileType.Discard.GetPile(this.Owner), this.Owner, new CardSelectorPrefs(this.SelectionScreenPrompt, selectCount)), PileType.Hand);
+        if (selectCount > 0)
+            await CardPileCmd.Add(await CardSelectCmd.FromCombatPile(choiceContext, PileType.Discard.GetPile(this.Owner), this.Owner, new CardSelectorPrefs(this.SelectionScreenPrompt, selectCount)), PileType.Hand);
         
         int catches = (int) ((CalculatedVar) this.DynamicVars["Catches"]).Calculate(null);
         for (; catches > 0; --catches)
