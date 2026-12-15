@@ -9,7 +9,7 @@ namespace Admiral.AdmiralCode.Cards.Uncommon.Skill;
 
 public sealed class Lookout() : AdmiralCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new ScryVar(2), new CardsVar(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new ScryVar(2), new CardsVar(2)];
     protected override void OnUpgrade() => this.DynamicVars.Cards.UpgradeValueBy(1);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
