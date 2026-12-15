@@ -96,6 +96,7 @@ static class TransformRewardSynchronizerPatches
             {
               CardCmd.Enchant<Vigorous>(card, 8M);
               BaseLibMain.Logger.Debug($"Player {player.NetId} enchanted {card.Id} with Vigorous 8");
+              CardCmd.Preview(card);
             }
 
             // Bool return decides whether the reward is "consumed" (disappears from the list)

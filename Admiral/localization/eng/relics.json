@@ -10,11 +10,14 @@
   "ADMIRAL-WEAPON_RACK.flavor": "Armed to the beak.",
   "ADMIRAL-WEAPON_RACK.title": "Weapon Rack",
 
-  "ADMIRAL-LIFEBUOY.description": "wip",
-  "ADMIRAL-LIFEBUOY.flavor": "wip flavor",
+  "ADMIRAL-LIFEBUOY.description": "The first time you play a [gold]Catch[/gold] or [gold]Treasure[/gold] each turn, gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].",
+  "ADMIRAL-LIFEBUOY.flavor": "Keep kicking!",
   "ADMIRAL-LIFEBUOY.title": "Lifebuoy",
+  "ADMIRAL-SHIPS_TREASURY.description": "At the start of each combat, add [blue]{Cards:diff()}[/blue] random [gold]Treasure[/gold] into your [gold]Hand[/gold].",
+  "ADMIRAL-SHIPS_TREASURY.flavor": "flavor text",
+  "ADMIRAL-SHIPS_TREASURY.title": "Ship's Treasury",
   
-  "ADMIRAL-SAIL.description": "At the start of your 4th turn, gain {Block:diff()} [gold]Block[/gold].",
+  "ADMIRAL-SAIL.description": "At the start of your [blue]4th[/blue] turn, gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].",
   "ADMIRAL-SAIL.flavor": "Replace the boards, replace the nails,\\nreplace the crew, replace the sails...",
   "ADMIRAL-SAIL.title": "Sail",
   "ADMIRAL-PEPPERBOX.description": "At the start of combat, deal {Damage:diff()} damage to the leftmost enemy for each relic you have.",

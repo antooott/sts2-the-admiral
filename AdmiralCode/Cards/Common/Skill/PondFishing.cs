@@ -16,7 +16,7 @@ public sealed class PondFishing() : AdmiralCard(1, CardType.Skill, CardRarity.Co
 {
     private bool HasBetterBait => this.IsMutable  && this.Owner.Creature.HasPower<BetterBaitPower>();
     protected override bool ShouldGlowGoldInternal => this.HasBetterBait;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move), ..MakeCalculatedVar("Catches", 1, (card, _) => card.Owner.Creature.GetPowerAmount<BetterBaitPower>())];
     protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(3);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
     public static readonly List<string> CatchPool = ["Wet Boot", "Guppy", "Piranha"];
@@ -24,7 +24,7 @@ public sealed class PondFishing() : AdmiralCard(1, CardType.Skill, CardRarity.Co
     {
         await CreatureCmd.GainBlock(this.Owner.Creature, this.DynamicVars.Block, cardPlay);
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
-        int catches = 1 + this.Owner.Creature.GetPowerAmount<BetterBaitPower>();
+        int catches = (int) ((CalculatedVar) this.DynamicVars["Catches"]).Calculate(null);
         for (; catches > 0; --catches)
         {
             CardModel? card = CardFactory.GetDistinctForCombat(this.Owner, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => CatchPool.Contains(c.Title))), 1, this.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
