@@ -15,17 +15,16 @@ public sealed class FishingTrip() : AdmiralCard(1, CardType.Skill, CardRarity.Un
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
     private bool HasBetterBait => this.IsMutable  && this.Owner.Creature.HasPower<BetterBaitPower>();
     protected override bool ShouldGlowGoldInternal => this.HasBetterBait;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FishingTripPower>(2M)];
-    protected override void OnUpgrade() => this.DynamicVars["FishingTripPower"].UpgradeValueBy(1M);
+    protected override IEnumerable<DynamicVar> CanonicalVars => [..MakeCalculatedVar("Catches", 2, (card, creature) => card.Owner.Creature.GetPowerAmount<BetterBaitPower>())];
+    protected override void OnUpgrade() => this.DynamicVars["CatchesBase"].UpgradeValueBy(1M);
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        Decimal amount = this.DynamicVars["FishingTripPower"].BaseValue + this.Owner.Creature.GetPowerAmount<BetterBaitPower>();
         foreach (Player player in (IEnumerable<Player>) ((this.CombatState != null ? (object) this.CombatState.Players : null) ?? (object) Array.Empty<Player>()))
         {
             await CreatureCmd.TriggerAnim(player.Creature, "PowerUp", player.Character.PowerUpAnimDelay);
-            await PowerCmd.Apply<FishingTripPower>(choiceContext, player.Creature, amount, this.Owner.Creature, (CardModel) this);
+            await PowerCmd.Apply<FishingTripPower>(choiceContext, player.Creature, ((CalculatedVar) this.DynamicVars["Catches"]).Calculate(null), this.Owner.Creature, (CardModel) this);
         }
     }
 }
