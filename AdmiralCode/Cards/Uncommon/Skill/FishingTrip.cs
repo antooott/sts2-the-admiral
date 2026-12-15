@@ -15,7 +15,7 @@ public sealed class FishingTrip() : AdmiralCard(1, CardType.Skill, CardRarity.Un
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
     private bool HasBetterBait => this.IsMutable  && this.Owner.Creature.HasPower<BetterBaitPower>();
     protected override bool ShouldGlowGoldInternal => this.HasBetterBait;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [..MakeCalculatedVar("Catches", 2, (card, creature) => card.Owner.Creature.GetPowerAmount<BetterBaitPower>())];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [..MakeCalculatedVar("Catches", 2, (card, _) => card.Owner.Creature.GetPowerAmount<BetterBaitPower>())];
     protected override void OnUpgrade() => this.DynamicVars["CatchesBase"].UpgradeValueBy(1M);
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];

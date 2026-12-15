@@ -10,7 +10,7 @@ namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 
 public sealed class BathTime() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [(DynamicVar) new CalculationBaseVar(0M), (DynamicVar) new CalculationExtraVar(3M), (DynamicVar) new CalculatedVar("CalculatedVigor").WithMultiplier((card, target) => PileType.Hand.GetPile(card.Owner).Cards.Where(c => c != card).ToList<CardModel>().Count)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [(DynamicVar) new CalculationBaseVar(0M), (DynamicVar) new CalculationExtraVar(3M), (DynamicVar) new CalculatedVar("CalculatedVigor").WithMultiplier((card, _) => PileType.Hand.GetPile(card.Owner).Cards.Where(c => c != card).ToList<CardModel>().Count)];
     //protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>(3), ..MakeCalculatedVar("Vigor",0, (card, target) => PileType.Hand.GetPile(card.Owner).Cards.Where(c => c != card).ToList<CardModel>().Count)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
