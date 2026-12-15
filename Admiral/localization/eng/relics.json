@@ -10,8 +10,8 @@
   "ADMIRAL-WEAPON_RACK.flavor": "Armed to the beak.",
   "ADMIRAL-WEAPON_RACK.title": "Weapon Rack",
 
-  "ADMIRAL-LIFEBUOY.description": "wip",
-  "ADMIRAL-LIFEBUOY.flavor": "wip flavor",
+  "ADMIRAL-LIFEBUOY.description": "The first time you play a [gold]Catch[/gold] or [gold]Treasure[/gold] each turn, gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].",
+  "ADMIRAL-LIFEBUOY.flavor": "Keep kicking!",
   "ADMIRAL-LIFEBUOY.title": "Lifebuoy",
   
   "ADMIRAL-SAIL.description": "At the start of your [blue]4th[/blue] turn, gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].",
