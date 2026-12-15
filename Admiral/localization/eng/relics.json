@@ -14,7 +14,7 @@
   "ADMIRAL-LIFEBUOY.flavor": "wip flavor",
   "ADMIRAL-LIFEBUOY.title": "Lifebuoy",
   
-  "ADMIRAL-SAIL.description": "At the start of your 4th turn, gain {Block:diff()} [gold]Block[/gold].",
+  "ADMIRAL-SAIL.description": "At the start of your [blue]4th[/blue] turn, gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].",
   "ADMIRAL-SAIL.flavor": "Replace the boards, replace the nails,\\nreplace the crew, replace the sails...",
   "ADMIRAL-SAIL.title": "Sail",
   "ADMIRAL-PEPPERBOX.description": "At the start of combat, deal {Damage:diff()} damage to the leftmost enemy for each relic you have.",
