@@ -24,7 +24,7 @@ public sealed class PondFishing() : AdmiralCard(1, CardType.Skill, CardRarity.Co
     {
         await CreatureCmd.GainBlock(this.Owner.Creature, this.DynamicVars.Block, cardPlay);
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
-        int catches = this.DynamicVars["Catches"].IntValue;
+        int catches = (int) ((CalculatedVar) this.DynamicVars["Catches"]).Calculate(null);
         for (; catches > 0; --catches)
         {
             CardModel? card = CardFactory.GetDistinctForCombat(this.Owner, ModelDb.CardPool<TokenCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => CatchPool.Contains(c.Title))), 1, this.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault<CardModel>();
