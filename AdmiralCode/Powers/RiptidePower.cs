@@ -29,14 +29,13 @@ public sealed class RiptidePower : AdmiralPower
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!participants.Contains<Creature>(this.Owner))
+        if (!participants.Contains<Creature>(this.Owner) || !_strikedLastTurn)
             return;
-        if (_strikedLastTurn)
-        {
-            await this.Trigger(); 
-        } //TODO all the stuff after this is not needed if not striked right?
+        await this.Trigger();
         _strikedLastTurn = false;
-        if (this.Owner.IsDead) return;
+        
+        if (this.Owner.IsDead)
+            return;
         ReloadIcon();
         StopPulsing();
     }
