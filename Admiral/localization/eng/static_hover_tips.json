@@ -4,5 +4,8 @@
   "ADMIRAL-PROSPER.description": "Triggers an additional effect if you have played a [gold]Treasure[/gold] this combat.",
   "ADMIRAL-PROSPER.title": "Prosper",
   "ADMIRAL-LOAD_CARDS_HOVER_TIP.description": "Summons your [gold]Cannon[/gold] and [gold]Loads[/gold] it with... wait what?",
-  "ADMIRAL-LOAD_CARDS_HOVER_TIP.title": "Load"
+  "ADMIRAL-LOAD_CARDS_HOVER_TIP.title": "Load",
+  
+  "ADMIRAL-ARTIST_PRRFGOUL.description": "",
+  "ADMIRAL-ARTIST_PRRFGOUL.title": "Art by: Prrfgoul"
 }
