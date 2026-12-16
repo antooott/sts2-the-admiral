@@ -16,7 +16,7 @@ public sealed class PondFishing() : AdmiralCard(1, CardType.Skill, CardRarity.Co
 {
     private bool HasBetterBait => this.IsMutable  && this.Owner.Creature.HasPower<BetterBaitPower>();
     protected override bool ShouldGlowGoldInternal => this.HasBetterBait;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move), ..MakeCalculatedVar("Catches", 1, (card, _) => card.Owner.Creature.GetPowerAmount<BetterBaitPower>())];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5M, ValueProp.Move), ..MakeCalculatedVar("Catches", 1, (card, _) => card.Owner.Creature.GetPowerAmount<BetterBaitPower>())];
     protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(3);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
     public static readonly List<string> CatchPool = ["Wet Boot", "Guppy", "Piranha"];
