@@ -6,6 +6,7 @@ using Admiral.AdmiralCode.Relics.StarterRelic;
 using BaseLib.Utils.NodeFactories;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Character;
@@ -14,9 +15,10 @@ public class Admiral : PlaceholderCharacterModel
 {
     public const string CharacterId = "Admiral";
 
-    public static readonly Color Color = new("ffffff");
-
+    public static readonly Color Color = new("1d1a72");
     public override Color NameColor => Color;
+    public override Color MapDrawingColor => Color;
+    public override Color DreadNameColor => Color;
     public override CharacterGender Gender => CharacterGender.Masculine;
     public override int StartingHp => 72;
     public override int StartingGold => 109;
@@ -39,7 +41,6 @@ public class Admiral : PlaceholderCharacterModel
     [
         ModelDb.Relic<Starter1>()
     ];
-
     public override CardPoolModel CardPool => ModelDb.CardPool<AdmiralCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<AdmiralRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<AdmiralPotionPool>();
