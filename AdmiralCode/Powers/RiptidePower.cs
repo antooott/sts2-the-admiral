@@ -61,7 +61,7 @@ public sealed class RiptidePower : AdmiralPower
     public override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
         Creature? dealer, CardModel? cardSource)
     {
-        if (CombatState.CurrentSide != CombatSide.Player || cardSource == null || !cardSource.Tags.Contains(CardTag.Strike))
+        if (target != this.Owner || CombatState.CurrentSide != CombatSide.Player || cardSource == null || !cardSource.Tags.Contains(CardTag.Strike))
             return Task.CompletedTask;
         _strikedLastTurn = true;
         ReloadIcon();
