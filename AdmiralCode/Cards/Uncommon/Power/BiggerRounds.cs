@@ -9,8 +9,8 @@ namespace Admiral.AdmiralCode.Cards.Uncommon.Power;
 
 public sealed class BiggerRounds() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BiggerRoundsPower>(5M)];
-    protected override void OnUpgrade() => this.DynamicVars["BiggerRoundsPower"].UpgradeValueBy(2M);
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BiggerRoundsPower>(10M)];
+    protected override void OnUpgrade() => this.DynamicVars["BiggerRoundsPower"].UpgradeValueBy(5M);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CannonPower>()];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
