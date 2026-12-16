@@ -10,7 +10,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
@@ -105,16 +104,13 @@ public sealed class Cannon : CustomMonsterModel
           await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
           break;
         }
-        Log.Info("Repeating while loop in Cannon AfterPlayerTurnStart");
       }
     }
   }
   
   private async Task FireMove(IReadOnlyList<Creature> targets)
   {
-    Log.Info("Entered FireMove");
     ArgumentNullException.ThrowIfNull(targets);
-    Log.Info("Attempting to fire");
     await DamageCmd.Attack((Decimal) _baseBlastDamage + this.Creature.PetOwner!.Creature.GetPowerAmount<BiggerRoundsPower>())
       .FromMonster((MonsterModel) this)
       .TargetingFiltered(targets)
@@ -123,7 +119,6 @@ public sealed class Cannon : CustomMonsterModel
       .WithHitFx("vfx/vfx_attack_slash") // no
       .Unpowered()
       .Execute(null);
-    Log.Info("Cannon has fired; leaving FireMove");
   }
 
   public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented,
