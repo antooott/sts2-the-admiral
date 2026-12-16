@@ -10,13 +10,13 @@ namespace Admiral.AdmiralCode.Cards.Common.Skill;
 
 public sealed class DeepBreath() : AdmiralCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new PowerVar<VigorPower>(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8M, ValueProp.Move), new PowerVar<VigorPower>(2M)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
     protected override void OnUpgrade()
     {
         this.DynamicVars.Block.UpgradeValueBy(2M);
-        this.DynamicVars["VigorPower"].UpgradeValueBy(2M);
+        this.DynamicVars["VigorPower"].UpgradeValueBy(1M);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
