@@ -128,7 +128,7 @@
   "ADMIRAL-AVIAN_FORM.title": "Avian Form",
   "ADMIRAL-ALL_OUT_ATTACK.description": "Deal {Damage:diff()} damage to ALL enemies. Discard 1 card.",
   "ADMIRAL-ALL_OUT_ATTACK.title": "All-Out Attack",
-  "ADMIRAL-BETTER_BAIT.description": "Whenever you [gold]Fish[/gold], add 2 additional [gold]Catches[/gold] into your [gold]Hand[/gold].",
+  "ADMIRAL-BETTER_BAIT.description": "Add Coastal Fishing into your [gold]Draw Pile[/gold].\\nWhenever you [gold]Fish[/gold], add 2 additional [gold]Catches[/gold] into your [gold]Hand[/gold].",
   "ADMIRAL-BETTER_BAIT.title": "Better Bait",
   "ADMIRAL-HIGH_SEA_FISHING.description": "Add {Scurvy:diff()} [gold]Scurvy[/gold] into your [gold]Discard Pile[/gold].\\nAdd {Catches:diff()} random {Catches:plural:[gold]High Sea Catch[/gold]|[gold]High Sea Catches[/gold]} to your [gold]Hand[/gold].",
   "ADMIRAL-HIGH_SEA_FISHING.title": "High Sea Fishing",
