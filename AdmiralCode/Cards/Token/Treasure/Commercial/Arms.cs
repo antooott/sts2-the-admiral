@@ -16,7 +16,7 @@ public sealed class Arms() : AdmiralCard(-1, CardType.Skill, CardRarity.Token, T
     protected override bool HasEnergyCostX => true;
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        int count = this.ResolveEnergyXValue();
+        int count = this.ResolveEnergyXValue() + 1;
         if (this.IsUpgraded)
             ++count;
         for (int i = 0; i < count; ++i)
