@@ -34,8 +34,9 @@ public sealed class RiptidePower : AdmiralPower
         if (_strikedLastTurn)
         {
             await this.Trigger(); 
-        }
+        } //TODO all the stuff after this is not needed if not striked right?
         _strikedLastTurn = false;
+        if (this.Owner.IsDead) return;
         ReloadIcon();
         StopPulsing();
     }
@@ -63,7 +64,7 @@ public sealed class RiptidePower : AdmiralPower
         FieldInfo? stateDisplayFieldInfo = typeof(NCreature).GetField("_stateDisplay", BindingFlags.NonPublic | BindingFlags.Instance);
         if (stateDisplayFieldInfo == null) return;
         
-        object? stateDisplay = stateDisplayFieldInfo.GetValue(NCombatRoom.Instance!.GetCreatureNode(Owner));
+        object? stateDisplay = stateDisplayFieldInfo.GetValue(NCombatRoom.Instance?.GetCreatureNode(Owner));
         if (stateDisplay == null) return;
         
         FieldInfo? powerContainerFieldInfo = typeof(NCreatureStateDisplay).GetField("_powerContainer", BindingFlags.NonPublic | BindingFlags.Instance);
