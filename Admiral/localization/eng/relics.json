@@ -1,8 +1,8 @@
 {
-  "ADMIRAL-STARTER1.description": "The first time you gain [gold]Vigor[/gold] each combat, gain {Block:diff()} [gold]Block[/gold].",
+  "ADMIRAL-STARTER1.description": "The first time you gain [gold]Vigor[/gold] each combat, gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].",
   "ADMIRAL-STARTER1.flavor": "flavor mmm",
   "ADMIRAL-STARTER1.title": "Starter1",
-  "ADMIRAL-STARTER_UPGRADE.description": "The first time you gain [gold]Vigor[/gold] each combat, gain {Block:diff()} [gold]Block[/gold].\\nWhenever you gain [gold]Vigor[/gold], gain {RepeatableBlock:diff()} [gold]Block[/gold].",
+  "ADMIRAL-STARTER_UPGRADE.description": "The first time you gain [gold]Vigor[/gold] each combat, gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].\\nWhenever you gain [gold]Vigor[/gold], gain [blue]{RepeatableBlock:diff()}[/blue] [gold]Block[/gold].",
   "ADMIRAL-STARTER_UPGRADE.flavor": "mmmmmm more flavor mmmm",
   "ADMIRAL-STARTER_UPGRADE.title": "StarterUpgrade",
   
