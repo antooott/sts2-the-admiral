@@ -1,6 +1,7 @@
 using System.Reflection;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat.History;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -23,6 +24,18 @@ public sealed class RiptidePower : AdmiralPower
 
     public override Color AmountLabelColor => PowerModel._normalAmountLabelColor;
     private Boolean _strikedLastTurn = false;
+
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        if (!CombatManager.Instance.History.CardPlaysFinished.Any(c => c.HappenedThisTurn(this.CombatState) && c.CardPlay.Card.Tags.Contains(CardTag.Strike) && c.CardPlay.Target == this.Owner))
+            return Task.CompletedTask;
+        
+        _strikedLastTurn = true;
+        ReloadIcon();
+        StartPulsing();
+        return Task.CompletedTask;
+    }
+
     public override async Task AfterSideTurnStart(
         CombatSide side,
         IReadOnlyList<Creature> participants,
