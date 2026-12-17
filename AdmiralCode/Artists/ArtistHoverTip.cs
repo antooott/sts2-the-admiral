@@ -7,4 +7,7 @@ public static class ArtistHoverTip
 {
     [CustomEnum]
     public static StaticHoverTip ArtistPrrfgoul;
+    
+    [CustomEnum]
+    public static StaticHoverTip ArtistAntot;
 }
