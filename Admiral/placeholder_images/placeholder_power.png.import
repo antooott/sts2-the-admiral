@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6l2i0p466d1t"
-path="res://.godot/imported/placeholder_eri.png-63ed2fa2e5ef4b9148c7c6b5b73664d5.ctex"
+uid="uid://biltghtt0tx8b"
+path="res://.godot/imported/placeholder_power.png-7aad5c9f88a924f3d6fde8cefe3ba4b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Admiral/images/card_portraits/placeholder_eri.png"
-dest_files=["res://.godot/imported/placeholder_eri.png-63ed2fa2e5ef4b9148c7c6b5b73664d5.ctex"]
+source_file="res://Admiral/placeholder_images/placeholder_power.png"
+dest_files=["res://.godot/imported/placeholder_power.png-7aad5c9f88a924f3d6fde8cefe3ba4b0.ctex"]
 
 [params]
 
