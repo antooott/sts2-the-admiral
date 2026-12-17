@@ -24,7 +24,7 @@ for card in cards:
 
 
 image_folders = ["../Admiral/images/card_portraits/", "../Admiral/images/card_portraits/big/"]
-placeholder_image_path = "../Admiral/images/card_portraits/placeholder_eri.png"
+placeholder_image_path = "../Admiral/placeholder_images/placeholder_eri.png"
 placeholder_image = Image.open(placeholder_image_path, mode="r")
 
 

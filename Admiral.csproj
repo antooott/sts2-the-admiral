@@ -62,6 +62,7 @@
         <Folder Include="Admiral\images\card_portraits\big\"/>
         <Folder Include="Admiral\images\powers\big\"/>
         <Folder Include="Admiral\images\relics\big\"/>
+        <Folder Include="Admiral\placeholder_images\" />
     </ItemGroup>
 
     <ItemGroup>
