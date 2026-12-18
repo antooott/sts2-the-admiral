@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8j5gfhnu5aqw"
-path="res://.godot/imported/double_tap.png-7e9ff089f43aabe9a3eb9b47cb26b671.ctex"
+uid="uid://dy718275s60rf"
+path="res://.godot/imported/placeholder_power_common.png-6db3921f09c1ea864c299180066af1fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Admiral/images/card_portraits/double_tap.png"
-dest_files=["res://.godot/imported/double_tap.png-7e9ff089f43aabe9a3eb9b47cb26b671.ctex"]
+source_file="res://Admiral/placeholder_images/placeholder_power_common.png"
+dest_files=["res://.godot/imported/placeholder_power_common.png-6db3921f09c1ea864c299180066af1fa.ctex"]
 
 [params]
 
