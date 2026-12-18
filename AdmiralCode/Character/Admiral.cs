@@ -65,4 +65,5 @@ public class Admiral : PlaceholderCharacterModel
     public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectBg => "res://scenes/screens/char_select/char_select_bg_placeholder.tscn";
     public override string CustomVisualPath => "res://scenes/creature_visuals/character_model.tscn";
+    public override string CustomTrailPath => "res://scenes/vfx/card_trail_defect.tscn";
 }
