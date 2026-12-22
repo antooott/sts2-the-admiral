@@ -236,6 +236,8 @@
   "ADMIRAL-ANGLERFISH.title": "Anglerfish",
   "ADMIRAL-ELECTRIC_EEL.description": "[gold]Channel[/gold] {Repeat:diff()} [gold]Lightning[/gold].",
   "ADMIRAL-ELECTRIC_EEL.title": "Electric Eel",
+  "ADMIRAL-WEAPONRY.description": "Deal {Damage:diff()} damage.\\nGain {Block:diff()} [gold]Block[/gold].",
+  "ADMIRAL-WEAPONRY.title": "Weaponry",
 
   "ADMIRAL-SCURVY.description": "At the end of your turn, gain {Power:diff()} [gold]Frail[/gold], [gold]Weak[/gold] or [gold]Vulnerable[/gold] at random.",
   "ADMIRAL-SCURVY.title": "Scurvy",
