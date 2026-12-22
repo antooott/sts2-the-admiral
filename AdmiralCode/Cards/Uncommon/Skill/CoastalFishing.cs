@@ -20,7 +20,7 @@ public sealed class CoastalFishing() : AdmiralCard(1, CardType.Skill, CardRarity
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1), ..MakeCalculatedVar("Catches", 1, (card, _) => card.Owner.Creature.GetPowerAmount<BetterBaitPower>())];
     protected override void OnUpgrade() => this.DynamicVars.Cards.UpgradeValueBy(1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
-    public static readonly List<string> CatchPool = ["Jellyfish", "Seabass", "Lemon Grove"];
+    public static readonly List<string> CatchPool = ["Jellyfish", "Seabass", "Lemon Grove", "Electric Eel"];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
