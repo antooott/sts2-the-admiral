@@ -47,9 +47,10 @@ for root, dirs, files in os.walk(cards_path, topdown=False):
 
     elif root.startswith("Token", 21):
         cardtype = "Token"
-        if root[26:32] == "Catch":
+        if root[27:32] == "Catch":
             rarity_or_kind = "Catch"
-        else: rarity_or_kind = "Treasure"
+        else:
+            rarity_or_kind = "Treasure"
 
     elif root.startswith("Common", 21):
         cardtype = root[28:]
@@ -127,7 +128,7 @@ uncommon_power_image = Image.open(placeholder_image_folder_path + "placeholder_p
 rare_power_image = Image.open(placeholder_image_folder_path + "placeholder_power_rare.png", mode="r")
 scurvy_status_image = Image.open(placeholder_image_folder_path + "placeholder_scurvy.png", mode="r")
 token_catch_image = Image.open(placeholder_image_folder_path + "placeholder_token_catch.png", mode="r")
-token_catch_treasure = Image.open(placeholder_image_folder_path + "placeholder_token_treasure.png", mode="r")
+token_treasure_image = Image.open(placeholder_image_folder_path + "placeholder_token_treasure.png", mode="r")
 
 
 
@@ -175,7 +176,7 @@ for root, dirs, files in os.walk(image_folder_paths[0], topdown=False):
                 case "Token", "Catch":
                     image = token_catch_image
                 case "Token", "Treasure":
-                    image = token_catch_treasure
+                    image = token_treasure_image
                 case _:
                     print(ctype, crarity, filename_list)
                     raise ValueError("eyo?")
@@ -185,7 +186,6 @@ for root, dirs, files in os.walk(image_folder_paths[0], topdown=False):
             print(multiplier)
 
             for i, filename in enumerate(filename_list):
-
                 if filename not in files:
                     print(f"saving {filename}")
                     image.save(image_folder_paths[0] + filename, "PNG")
