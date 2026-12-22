@@ -230,6 +230,8 @@
   "ADMIRAL-HIDDEN_JEWEL.title": "Hidden Jewel",
   "ADMIRAL-GOLDFISH.description": "Draw {Cards:diff()} {Cards:plural:card|cards}.",
   "ADMIRAL-GOLDFISH.title": "Goldfish",
+  "ADMIRAL-MUD_SNAKE.description": "Deal {Damage:diff()} damage.\\n Apply {PoisonPower:diff()} [gold]Poison[/gold].",
+  "ADMIRAL-MUD_SNAKE.title": "Mud Snake",
 
   "ADMIRAL-SCURVY.description": "At the end of your turn, gain {Power:diff()} [gold]Frail[/gold], [gold]Weak[/gold] or [gold]Vulnerable[/gold] at random.",
   "ADMIRAL-SCURVY.title": "Scurvy",
