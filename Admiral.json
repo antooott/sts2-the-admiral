@@ -3,7 +3,7 @@
   "name": "The Admiral",
   "author": "antot + Prrfgoul",
   "description": "WIP Character Mod for Slay the Spire 2.",
-  "version": "v0.0.4",
+  "version": "v0.0.5",
   "has_pck": true,
   "has_dll": true,
   "min_game_version": "0.115.0",

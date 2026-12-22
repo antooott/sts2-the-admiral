@@ -19,7 +19,7 @@ public sealed class HighSeaFishing() : AdmiralCard(0, CardType.Skill, CardRarity
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Scurvy", 2), ..MakeCalculatedVar("Catches", 1, (card, _) => card.Owner.Creature.GetPowerAmount<BetterBaitPower>())];
     protected override void OnUpgrade() => this.DynamicVars["Scurvy"].UpgradeValueBy(-1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Catch), HoverTipFactory.FromCard<Scurvy>()];
-    public static readonly List<string> CatchPool = ["Swordfish", "Whale", "Giant Squid"];
+    public static readonly List<string> CatchPool = ["Swordfish", "Whale", "Giant Squid", "Anglerfish"];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         int scurvyCount = this.DynamicVars["Scurvy"].IntValue;

@@ -228,6 +228,12 @@
   "ADMIRAL-HEXATORCH.title": "Hexatorch",
   "ADMIRAL-HIDDEN_JEWEL.description": "A random card without [gold]Replay[/gold] in your [gold]Discard Pile[/gold] gains [gold]Replay[/gold] {Replay:diff()}.",
   "ADMIRAL-HIDDEN_JEWEL.title": "Hidden Jewel",
+  "ADMIRAL-GOLDFISH.description": "Draw {Cards:diff()} {Cards:plural:card|cards}.",
+  "ADMIRAL-GOLDFISH.title": "Goldfish",
+  "ADMIRAL-MUD_SNAKE.description": "Deal {Damage:diff()} damage.\\n Apply {PoisonPower:diff()} [gold]Poison[/gold].",
+  "ADMIRAL-MUD_SNAKE.title": "Mud Snake",
+  "ADMIRAL-ANGLERFISH.description": "Gain {Block:diff()} [gold]Block[/gold]. Gain {Energy:energyIcons()}.\\n{IfUpgraded:show:Add 3 [gold]High Sea Catches[/gold] to your [gold]Hand[/gold].|Add a [gold]Coastal Catch[/gold] and a [gold]Pond Catch[/gold] to your [gold]Hand[/gold].}",
+  "ADMIRAL-ANGLERFISH.title": "Anglerfish",
 
   "ADMIRAL-SCURVY.description": "At the end of your turn, gain {Power:diff()} [gold]Frail[/gold], [gold]Weak[/gold] or [gold]Vulnerable[/gold] at random.",
   "ADMIRAL-SCURVY.title": "Scurvy",
