@@ -15,7 +15,7 @@ public sealed class Recovery() : AdmiralCard(1, CardType.Skill, CardRarity.Commo
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("TreasureVar",1)];
     protected override void OnUpgrade() => this.DynamicVars["TreasureVar"].UpgradeValueBy(1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Treasure)];
-    public static readonly List<string> TreasurePool = ["Ancient Ruins", "Shiny Badge", "Broken Compass", "Rhystic Scimitar", "Giant Shell"];
+    public static readonly List<string> TreasurePool = ["Shiny Badge", "Rhystic Scimitar", "Giant Shell"];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
