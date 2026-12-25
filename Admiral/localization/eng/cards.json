@@ -124,7 +124,7 @@
 
   "ADMIRAL-DRAG_UNDER.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nYour next Attack deals {IfUpgraded:show:triple|double} damage and applies equal [gold]Doom[/gold].",
   "ADMIRAL-DRAG_UNDER.title": "Drag Under",
-  "ADMIRAL-AVIAN_FORM.description": "Damage you take is halved. Your maximum hand size is halved.",
+  "ADMIRAL-AVIAN_FORM.description": "Damage you take is halved.\nYour maximum [gold]Hand Size[/gold] is halved.",
   "ADMIRAL-AVIAN_FORM.title": "Avian Form",
   "ADMIRAL-ALL_OUT_ATTACK.description": "Deal {Damage:diff()} damage to ALL enemies. Discard 1 card.",
   "ADMIRAL-ALL_OUT_ATTACK.title": "All-Out Attack",
