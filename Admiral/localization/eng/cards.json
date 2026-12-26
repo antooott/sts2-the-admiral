@@ -155,7 +155,7 @@
   "ADMIRAL-PLUNDER_PROFICIENCY.title": "Plunder Proficiency",
   "ADMIRAL-BURNING_ROUNDS.description": "[gold]Load[/gold] {Load:diff()} [gold]Burning Rounds[/gold].",
   "ADMIRAL-BURNING_ROUNDS.title": "Burning Rounds",
-  "ADMIRAL-IMPROVISE.description": "[gold]Load[/gold] {Cards:diff()} cards from your deck.",
+  "ADMIRAL-IMPROVISE.description": "[gold]Load[/gold] {Cards:diff()} cards from the top of your [gold]Draw Pile[/gold].",
   "ADMIRAL-IMPROVISE.title": "Improvise",
   "ADMIRAL-NOURISH.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nDeal {Damage:diff()} damage.\\nPermanently increase this card's [gold]Vigor[/gold] by {Increase:diff()}.",
   "ADMIRAL-NOURISH.title": "Nourish",
