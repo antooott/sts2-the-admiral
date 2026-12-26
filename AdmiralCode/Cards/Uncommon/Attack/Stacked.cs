@@ -10,12 +10,12 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Attack;
 
-public sealed class Stacked() : AdmiralCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public sealed class Stacked() : AdmiralCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Treasure), HoverTipFactory.FromKeyword(AdmiralKeywords.Catch)];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CalculationBaseVar(14M), new ExtraDamageVar(3M),
+        new CalculationBaseVar(5M), new ExtraDamageVar(3M),
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier((Func<CardModel, Creature?, Decimal>) ((card, _) => (Decimal) PileType.Exhaust.GetPile(card.Owner).Cards.Count((c => c.Keywords.Contains(AdmiralKeywords.Treasure) || c.Keywords.Contains(AdmiralKeywords.Catch)))))
     ];
     protected override void OnUpgrade() => this.DynamicVars.ExtraDamage.UpgradeValueBy(1M);
