@@ -10,12 +10,13 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 
 namespace Admiral.AdmiralCode.Cards.Common.Skill;
 
-public sealed class Recovery() : AdmiralCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+public sealed class Recovery() : AdmiralCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("TreasureVar",1)];
     protected override void OnUpgrade() => this.DynamicVars["TreasureVar"].UpgradeValueBy(1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(AdmiralKeywords.Treasure)];
     public static readonly List<string> TreasurePool = ["Shiny Badge", "Rhystic Scimitar", "Giant Shell"];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
