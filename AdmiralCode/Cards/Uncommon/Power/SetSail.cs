@@ -8,10 +8,10 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Cards.Uncommon.Power;
 
-public sealed class SetSail() : AdmiralCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public sealed class SetSail() : AdmiralCard(0, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Scurvy>()];
+    protected override void OnUpgrade() => this.AddKeyword(CardKeyword.Innate);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<SetSailPower>(choiceContext, this.Owner.Creature,
