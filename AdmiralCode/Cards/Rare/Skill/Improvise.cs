@@ -23,7 +23,7 @@ public sealed class Improvise() : AdmiralCard(1, CardType.Skill, CardRarity.Rare
         for (; count > 0; --count)
         {
             await CardPileCmd.ShuffleIfNecessary(choiceContext, cardPlay.Player);
-            CardModel? card = PileType.Draw.GetPile(this.Owner).Cards.ToList<CardModel>().StableShuffle<CardModel>(this.Owner.RunState.Rng.CombatCardSelection).FirstOrDefault<CardModel>();
+            CardModel? card = PileType.Draw.GetPile(this.Owner).Cards.FirstOrDefault<CardModel>();
             if (card == null)
                 break;
             await CardPileCmd.Add(card, CannonCardPile.CannonPile);
