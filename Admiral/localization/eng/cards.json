@@ -49,8 +49,6 @@
   "ADMIRAL-TRADE_PORT.description": "[gold]Exhaust[/gold] a card.\\nAdd an amount of [gold]Commercial Treasure[/gold] equal to its cost to your Hand.",
   "ADMIRAL-TRADE_PORT.title": "Trade Port",
   
-  "ADMIRAL-WIDE_SWING.description": "Deal {Damage:diff()} damage.",
-  "ADMIRAL-WIDE_SWING.title": "Wide Swing",
   "ADMIRAL-CITRUS_SNACK.description": "Exhaust all of your Statuses.{IfUpgraded:show: Draw {Cards:diff()} card.|}",
   "ADMIRAL-CITRUS_SNACK.title": "Citrus Snack",
   "ADMIRAL-MAKE_A_SPLASH.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].",
