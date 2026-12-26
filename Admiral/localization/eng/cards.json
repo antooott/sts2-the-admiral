@@ -173,6 +173,8 @@
   "ADMIRAL-RISING_WAVE.title": "Rising Wave",
   "ADMIRAL-UNLOAD.description": "[gold]Load[/gold] {Load:diff()}.\\n[gold]Fire[/gold] all your [gold]Cannon Shots[/gold].",
   "ADMIRAL-UNLOAD.title": "Unload",
+  "ADMIRAL-SURE_STRIKE.description": "Deal {Damage:diff()} damage.\\nWhenever you gain [gold]Vigor[/gold], put this into your [gold]Hand[/gold].",
+  "ADMIRAL-SURE_STRIKE.title": "Sure Strike",
 
   "ADMIRAL-WET_BOOT.description": "Aw, dang it.",
   "ADMIRAL-WET_BOOT.title": "Wet Boot",
