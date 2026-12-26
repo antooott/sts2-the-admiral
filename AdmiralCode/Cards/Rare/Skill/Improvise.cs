@@ -13,7 +13,7 @@ namespace Admiral.AdmiralCode.Cards.Rare.Skill;
 
 public sealed class Improvise() : AdmiralCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(4)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CannonPower>(), HoverTipFactory.Static(AdmiralKeywords.LoadCardsHoverTip)];
     protected override void OnUpgrade() => this.DynamicVars.Cards.UpgradeValueBy(2);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
