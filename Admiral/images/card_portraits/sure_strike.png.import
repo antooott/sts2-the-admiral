@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3n4x634u3olr"
-path="res://.godot/imported/wide_swing.png-08523661da92cc54be716e3f1847679f.ctex"
+uid="uid://sei01rewg1xa"
+path="res://.godot/imported/sure_strike.png-d05cf7cd6ae142422965b9be240690e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Admiral/images/card_portraits/big/wide_swing.png"
-dest_files=["res://.godot/imported/wide_swing.png-08523661da92cc54be716e3f1847679f.ctex"]
+source_file="res://Admiral/images/card_portraits/sure_strike.png"
+dest_files=["res://.godot/imported/sure_strike.png-d05cf7cd6ae142422965b9be240690e8.ctex"]
 
 [params]
 

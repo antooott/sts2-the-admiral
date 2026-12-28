@@ -19,7 +19,7 @@ public sealed class Lighthouse() : AdmiralCard(3, CardType.Attack, CardRarity.Un
             .Targeting(cardPlay.Target)
             .WithHitFx(VfxCmd.slashPath)
             .Execute(choiceContext);
-        await CreatureCmd.GainBlock(this.Owner.Creature, this.DynamicVars.Block, cardPlay );
+        await CreatureCmd.GainBlock(this.Owner.Creature, this.DynamicVars.Block, cardPlay);
         List<CardModel> list = PileType.Hand.GetPile(this.Owner).Cards.ToList<CardModel>();
         foreach (CardModel card in list)
             CardCmd.ApplyKeyword(card, CardKeyword.Retain);

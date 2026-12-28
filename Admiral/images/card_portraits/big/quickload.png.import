@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n7b8gj7ah5wg"
-path="res://.godot/imported/second_nature.png-66e35d5f96f891b02a7f740bf9cabe58.ctex"
+uid="uid://b3ybjd2fg87b6"
+path="res://.godot/imported/quickload.png-8363eec4c808eb84105984162b1a826d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Admiral/images/card_portraits/big/second_nature.png"
-dest_files=["res://.godot/imported/second_nature.png-66e35d5f96f891b02a7f740bf9cabe58.ctex"]
+source_file="res://Admiral/images/card_portraits/big/quickload.png"
+dest_files=["res://.godot/imported/quickload.png-8363eec4c808eb84105984162b1a826d.ctex"]
 
 [params]
 

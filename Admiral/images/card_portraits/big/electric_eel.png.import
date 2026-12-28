@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://43nxnhmjt4ss"
-path="res://.godot/imported/second_nature.png-ba94cc35d2868faa4ae265eb37d85edc.ctex"
+uid="uid://bgnitefr2oq7y"
+path="res://.godot/imported/electric_eel.png-d8fdd62b3ca845f6c1ed7e15b07207b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Admiral/images/card_portraits/second_nature.png"
-dest_files=["res://.godot/imported/second_nature.png-ba94cc35d2868faa4ae265eb37d85edc.ctex"]
+source_file="res://Admiral/images/card_portraits/big/electric_eel.png"
+dest_files=["res://.godot/imported/electric_eel.png-d8fdd62b3ca845f6c1ed7e15b07207b0.ctex"]
 
 [params]
 

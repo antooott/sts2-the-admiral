@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5ompjx2h36al"
-path="res://.godot/imported/wide_swing.png-45aba97f04c102d257b5833776b69199.ctex"
+uid="uid://du8ib3rxfln80"
+path="res://.godot/imported/electric_eel.png-2f59a073f266a4fe742d396cbac745d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Admiral/images/card_portraits/wide_swing.png"
-dest_files=["res://.godot/imported/wide_swing.png-45aba97f04c102d257b5833776b69199.ctex"]
+source_file="res://Admiral/images/card_portraits/electric_eel.png"
+dest_files=["res://.godot/imported/electric_eel.png-2f59a073f266a4fe742d396cbac745d0.ctex"]
 
 [params]
 

@@ -78,15 +78,11 @@ public sealed class Cannon : CustomMonsterModel
           continue;
         }
         await FireMove(targets);
-        if (this.Creature.HasPower<BurningRoundsPower>())
-        {
-          await PowerCmd.Apply<BurnPower>(choiceContext, targets, 5M, this.Creature, null);
-          await PowerCmd.Decrement(this.Creature.GetPower<BurningRoundsPower>()!);
-        }
-        else
-        {
-          await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
-        }
+        // check Burning Rounds
+        if (this.Creature.PetOwner!.HasPower<BurningRoundsPower>())
+          await PowerCmd.Apply<BurnPower>(choiceContext, targets,  this.Creature.PetOwner!.Creature.GetPowerAmount<BurningRoundsPower>(), this.Creature, null);
+        // decrement gunpowder
+        await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
         if (this.Creature.PetOwner!.HasPower<SlugshotPower>())
         {
           await PowerCmd.Apply<VulnerablePower>(choiceContext, targets,1M, this.Creature, null);
