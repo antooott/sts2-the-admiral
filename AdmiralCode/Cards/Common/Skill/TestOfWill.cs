@@ -11,7 +11,7 @@ namespace Admiral.AdmiralCode.Cards.Common.Skill;
 
 public sealed class  TestOfWill() : AdmiralCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move), new CardsVar(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(9, ValueProp.Move), new CardsVar(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(ArtistHoverTip.ArtistAntot)];
     protected override void OnUpgrade() => this.DynamicVars.Cards.UpgradeValueBy(1);
     protected override bool ShouldGlowGoldInternal => this.Owner.Creature.HasPower<VigorPower>();
