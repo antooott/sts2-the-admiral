@@ -57,6 +57,11 @@ public class Admiral : PlaceholderCharacterModel
             return icon;
         }
     }
+    
+    public override string CustomArmPointingTexturePath => "hands/multiplayer_hand_admiral_point.png".CharacterUiPath();
+    public override string CustomArmRockTexturePath => "hands/multiplayer_hand_admiral_rock.png".CharacterUiPath();
+    public override string CustomArmPaperTexturePath => "hands/multiplayer_hand_admiral_paper.png".CharacterUiPath();
+    public override string CustomArmScissorsTexturePath => "hands/multiplayer_hand_admiral_scissors.png".CharacterUiPath();
 
     public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
