@@ -1,7 +1,7 @@
 using System.Reflection;
+using BaseLib.Hooks;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Combat.History;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -24,6 +24,13 @@ public sealed class RiptidePower : AdmiralPower
 
     public override Color AmountLabelColor => PowerModel._normalAmountLabelColor;
     private Boolean _strikedLastTurn = false;
+    private readonly Color _overlayColor = new("04e5f9");
+    
+    public override IEnumerable<HealthBarForecastSegment> GetHealthBarForecastSegments(HealthBarForecastContext context)
+    {
+        HealthBarForecastSegment segment = new HealthBarForecastSegment(_strikedLastTurn ? this.Amount : 0, _overlayColor, HealthBarForecastDirection.FromRight);
+        return [segment];
+    }
 
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
@@ -43,8 +50,8 @@ public sealed class RiptidePower : AdmiralPower
     {
         if (!participants.Contains<Creature>(this.Owner) || !_strikedLastTurn)
             return;
-        await this.Trigger();
         _strikedLastTurn = false;
+        await this.Trigger();
         if (this.Owner.IsDead)
             return;
         ReloadIcon();
