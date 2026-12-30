@@ -1,3 +1,4 @@
+using BaseLib.Hooks;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -14,6 +15,13 @@ public sealed class BurnPower : AdmiralPower
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override Color AmountLabelColor => PowerModel._normalAmountLabelColor;
+    private readonly Color _overlayColor = new("f47c04");
+    
+    public override IEnumerable<HealthBarForecastSegment> GetHealthBarForecastSegments(HealthBarForecastContext context)
+    {
+        HealthBarForecastSegment segment = new HealthBarForecastSegment(this.Amount, _overlayColor, HealthBarForecastDirection.FromRight);
+        return [segment];
+    }
 
     public override async Task AfterSideTurnStart(
         CombatSide side,
