@@ -6,7 +6,6 @@ using Admiral.AdmiralCode.Relics.StarterRelic;
 using BaseLib.Utils.NodeFactories;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 
 namespace Admiral.AdmiralCode.Character;
