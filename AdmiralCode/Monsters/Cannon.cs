@@ -74,8 +74,8 @@ public sealed class Cannon : CustomMonsterModel
           }
           continue;
         }
-        await FireMove(targets);
-        await TriggerBurningRoundsPower(choiceContext, targets);
+        await this.FireMove(targets);
+        await this.TriggerBurningRoundsPower(choiceContext, targets);
         
         // decrement gunpowder
         await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
@@ -83,11 +83,8 @@ public sealed class Cannon : CustomMonsterModel
         {
           await PowerCmd.Apply<VulnerablePower>(choiceContext, targets,1M, this.Creature, null);
         }
-        if (this.Creature.PetOwner!.HasPower<SuppressiveFirePower>())
-        {
-          Decimal amount = this.Creature.PetOwner!.Creature.GetPowerAmount<SuppressiveFirePower>();
-          await CreatureCmd.GainBlock(this.Creature.PetOwner!.Creature, amount, ValueProp.Unpowered, null);
-        }
+
+        await this.TriggerSuppressiveFirePower();
 
         if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
         {
@@ -108,6 +105,15 @@ public sealed class Cannon : CustomMonsterModel
       await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
   }
 
+  private async Task TriggerSuppressiveFirePower()
+  {
+    if (!this.Creature.PetOwner!.HasPower<SuppressiveFirePower>())
+      return;
+    
+    Decimal amount = this.Creature.PetOwner!.Creature.GetPowerAmount<SuppressiveFirePower>();
+    await CreatureCmd.GainBlock(this.Creature.PetOwner!.Creature, amount, ValueProp.Unpowered, null);
+  }
+  
   private async Task TriggerBurningRoundsPower(PlayerChoiceContext choiceContext, IEnumerable<Creature> targets)
   {
     if (!this.Creature.PetOwner!.HasPower<BurningRoundsPower>())
