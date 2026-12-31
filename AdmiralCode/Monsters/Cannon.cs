@@ -46,48 +46,50 @@ public sealed class Cannon : CustomMonsterModel
   {
     if (player !=  this.Creature.PetOwner || !this.Creature.IsAlive || this.Creature.PetOwner == null)
       return;
+    
     if (this.Creature.CurrentHp < 3)
       await CreatureCmd.Heal(this.Creature, 3);
-    if (player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive) != null)
+    
+    if (player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive) == null)
+      return;
+    
+    while (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<ImprovisedRoundsPower>())
     {
-      while (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<ImprovisedRoundsPower>())
+      IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
+      
+      await this.TriggerBreachPower(choiceContext, targets);
+      
+      if (this.Creature.HasPower<ImprovisedRoundsPower>())
       {
-        IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
-        
-        await this.TriggerBreachPower(choiceContext, targets);
-        
+        CardModel? card = CustomPiles.GetCustomPile(player.PlayerCombatState!, CannonCardPile.CannonPile)?.Cards.ToList<CardModel>().FirstOrDefault<CardModel>();
+        if (card != null)
+          await CardCmd.AutoPlay(choiceContext, card, null);
+        // mightve been removed during autoplay
         if (this.Creature.HasPower<ImprovisedRoundsPower>())
         {
-          CardModel? card = CustomPiles.GetCustomPile(player.PlayerCombatState!, CannonCardPile.CannonPile)?.Cards.ToList<CardModel>().FirstOrDefault<CardModel>();
-          if (card != null)
-            await CardCmd.AutoPlay(choiceContext, card, null);
-          // mightve been removed during autoplay
-          if (this.Creature.HasPower<ImprovisedRoundsPower>())
-          {
-            await PowerCmd.Decrement(this.Creature.GetPower<ImprovisedRoundsPower>()!);
-          }
-          if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
-          {
-            await PowerCmd.Remove<GunpowderPower>(this.Creature);
-            await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
-            break;
-          }
-          continue;
+          await PowerCmd.Decrement(this.Creature.GetPower<ImprovisedRoundsPower>()!);
         }
-        
-        await this.FireMove(targets);
-        await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
-        
-        await this.TriggerSlugshotPower(choiceContext, targets);
-        await this.TriggerBurningRoundsPower(choiceContext, targets);
-        await this.TriggerSuppressiveFirePower();
-
         if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
         {
           await PowerCmd.Remove<GunpowderPower>(this.Creature);
           await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
           break;
         }
+        continue;
+      }
+      
+      await this.FireMove(targets);
+      await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
+      
+      await this.TriggerSlugshotPower(choiceContext, targets);
+      await this.TriggerBurningRoundsPower(choiceContext, targets);
+      await this.TriggerSuppressiveFirePower();
+
+      if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
+      {
+        await PowerCmd.Remove<GunpowderPower>(this.Creature);
+        await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
+        break;
       }
     }
   }
