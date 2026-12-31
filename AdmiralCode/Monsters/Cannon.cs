@@ -53,11 +53,9 @@ public sealed class Cannon : CustomMonsterModel
       while (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<ImprovisedRoundsPower>())
       {
         IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
-        if (this.Creature.PetOwner!.HasPower<BreachPower>())
-        {
-          foreach  (Creature target in targets)
-            await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
-        }
+        
+        await this.TriggerBreachPower(choiceContext, targets);
+        
         if (this.Creature.HasPower<ImprovisedRoundsPower>())
         {
           CardModel? card = CustomPiles.GetCustomPile(player.PlayerCombatState!, CannonCardPile.CannonPile)?.Cards.ToList<CardModel>().FirstOrDefault<CardModel>();
@@ -100,6 +98,15 @@ public sealed class Cannon : CustomMonsterModel
         }
       }
     }
+  }
+
+  private async Task TriggerBreachPower(PlayerChoiceContext choiceContext, IEnumerable<Creature> targets)
+  {
+    if (!this.Creature.PetOwner!.HasPower<BreachPower>())
+      return;
+    
+    foreach  (Creature target in targets)
+      await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
   }
   
   private async Task FireMove(IReadOnlyList<Creature> targets)
