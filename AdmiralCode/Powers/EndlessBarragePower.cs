@@ -13,6 +13,6 @@ public sealed class EndlessBarragePower() : AdmiralPower
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (participants.Contains(this.Owner) && this.Owner.Player != null)
-            await AdmiralCmd.LoadCannon(choiceContext, this.Owner.Player, this.Amount, this);
+            await AdmiralCmd.LoadCannon(choiceContext, this.Owner.Player, this.Amount);
     }
 }

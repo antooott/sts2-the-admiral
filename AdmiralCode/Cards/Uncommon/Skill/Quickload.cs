@@ -18,7 +18,7 @@ public sealed class Quickload() : AdmiralCard(1, CardType.Skill, CardRarity.Unco
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(this.Owner.Creature, this.DynamicVars.Block, cardPlay);
-        await AdmiralCmd.LoadCannon(choiceContext, this.Owner, DynamicVars["Load"].IntValue, cardPlay.Card);
+        await AdmiralCmd.LoadCannon(choiceContext, this.Owner, DynamicVars["Load"].IntValue);
     }
     protected override CardLocation GetResultLocationForCardPlay()
     {

@@ -16,7 +16,7 @@ public sealed class BurningRounds() : AdmiralCard(1, CardType.Power, CardRarity.
     protected override void OnUpgrade() => this.DynamicVars["Load"].UpgradeValueBy(1);
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await AdmiralCmd.LoadCannon(choiceContext, this.Owner, DynamicVars["Load"].IntValue, cardPlay.Card);
+        await AdmiralCmd.LoadCannon(choiceContext, this.Owner, DynamicVars["Load"].IntValue);
         await PowerCmd.Apply<BurningRoundsPower>(choiceContext, Owner.Creature, this.DynamicVars["BurningRoundsPower"].BaseValue, Owner.Creature, this);
     }
 }
