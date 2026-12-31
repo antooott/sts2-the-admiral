@@ -69,12 +69,8 @@ public sealed class Cannon : CustomMonsterModel
         {
           await PowerCmd.Decrement(this.Creature.GetPower<ImprovisedRoundsPower>()!);
         }
-        if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
-        {
-          await PowerCmd.Remove<GunpowderPower>(this.Creature);
-          await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
-          break;
-        }
+
+        await this.StopEarlyIfNecessary();
         continue;
       }
       
@@ -85,13 +81,21 @@ public sealed class Cannon : CustomMonsterModel
       await this.TriggerBurningRoundsPower(choiceContext, targets);
       await this.TriggerSuppressiveFirePower();
 
-      if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
-      {
-        await PowerCmd.Remove<GunpowderPower>(this.Creature);
-        await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
-        break;
-      }
+      await this.StopEarlyIfNecessary();
     }
+  }
+  
+  private async Task FireMove(IReadOnlyList<Creature> targets)
+  {
+    ArgumentNullException.ThrowIfNull(targets);
+    await DamageCmd.Attack((Decimal) _baseBlastDamage + this.Creature.PetOwner!.Creature.GetPowerAmount<BiggerRoundsPower>())
+      .FromMonster((MonsterModel) this)
+      .TargetingFiltered(targets)
+      .WithAttackerAnim("Attack", 0.2f) // no
+      .WithAttackerFx(sfx: this.AttackSfx) // no
+      .WithHitFx("vfx/vfx_attack_slash") // no
+      .Unpowered()
+      .Execute(null);
   }
   
   private async Task TriggerBreachPower(PlayerChoiceContext choiceContext, IEnumerable<Creature> targets)
@@ -127,18 +131,14 @@ public sealed class Cannon : CustomMonsterModel
     Decimal amount = this.Creature.PetOwner!.Creature.GetPowerAmount<SuppressiveFirePower>();
     await CreatureCmd.GainBlock(this.Creature.PetOwner!.Creature, amount, ValueProp.Unpowered, null);
   }
-  
-  private async Task FireMove(IReadOnlyList<Creature> targets)
+
+  private async Task StopEarlyIfNecessary()
   {
-    ArgumentNullException.ThrowIfNull(targets);
-    await DamageCmd.Attack((Decimal) _baseBlastDamage + this.Creature.PetOwner!.Creature.GetPowerAmount<BiggerRoundsPower>())
-      .FromMonster((MonsterModel) this)
-      .TargetingFiltered(targets)
-      .WithAttackerAnim("Attack", 0.2f) // no
-      .WithAttackerFx(sfx: this.AttackSfx) // no
-      .WithHitFx("vfx/vfx_attack_slash") // no
-      .Unpowered()
-      .Execute(null);
+    if (CombatState.IsLiveCombat() && CombatState.Enemies.Any(c => c.IsAlive))
+      return;
+    
+    await PowerCmd.Remove<GunpowderPower>(this.Creature);
+    await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
   }
 
   public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented,
