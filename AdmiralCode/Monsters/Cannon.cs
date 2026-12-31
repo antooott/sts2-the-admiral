@@ -75,9 +75,8 @@ public sealed class Cannon : CustomMonsterModel
           continue;
         }
         await FireMove(targets);
-        // check Burning Rounds on player
-        if (this.Creature.PetOwner!.HasPower<BurningRoundsPower>())
-          await PowerCmd.Apply<BurnPower>(choiceContext, targets,  this.Creature.PetOwner!.Creature.GetPowerAmount<BurningRoundsPower>(), this.Creature, null);
+        await TriggerBurningRoundsPower(choiceContext, targets);
+        
         // decrement gunpowder
         await PowerCmd.Decrement(this.Creature.GetPower<GunpowderPower>()!);
         if (this.Creature.PetOwner!.HasPower<SlugshotPower>())
@@ -107,6 +106,14 @@ public sealed class Cannon : CustomMonsterModel
     
     foreach  (Creature target in targets)
       await CreatureCmd.LoseBlock(choiceContext, target, (Decimal) target.Block, this.Creature);
+  }
+
+  private async Task TriggerBurningRoundsPower(PlayerChoiceContext choiceContext, IEnumerable<Creature> targets)
+  {
+    if (!this.Creature.PetOwner!.HasPower<BurningRoundsPower>())
+      return;
+    
+    await PowerCmd.Apply<BurnPower>(choiceContext, targets,  this.Creature.PetOwner!.Creature.GetPowerAmount<BurningRoundsPower>(), this.Creature, null);
   }
   
   private async Task FireMove(IReadOnlyList<Creature> targets)
