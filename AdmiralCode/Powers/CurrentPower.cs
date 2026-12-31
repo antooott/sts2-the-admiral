@@ -1,6 +1,6 @@
 using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -26,6 +26,12 @@ public sealed class CurrentPower : AdmiralPower
         if (dealer == null || dealer != this.Owner && dealer.PetOwner?.Creature != this.Owner || !props.IsPoweredAttack_())
             return;
         await PowerCmd.Apply<RiptidePower>(choiceContext, target, (Decimal) (this.Amount), this.Owner, null);
+    }
+
+    public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+    {
+        if (command.Attacker == null || command.Attacker != this.Owner && command.Attacker.PetOwner?.Creature != this.Owner || !command.DamageProps.IsPoweredAttack_())
+            return;
         await PowerCmd.Remove((PowerModel)this);
     }
 }
