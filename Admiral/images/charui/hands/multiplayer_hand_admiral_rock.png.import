@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy6v3x4wlvt53"
-path="res://.godot/imported/multiplayer_hand_admiral_stone.png-0f0f5c5db622cf814c7f67ba3504281c.ctex"
+uid="uid://c3gabx3vh07h3"
+path="res://.godot/imported/multiplayer_hand_admiral_rock.png-c65bac4f342e080b1859d4217f2c5fb3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Admiral/images/charui/hands/multiplayer_hand_admiral_stone.png"
-dest_files=["res://.godot/imported/multiplayer_hand_admiral_stone.png-0f0f5c5db622cf814c7f67ba3504281c.ctex"]
+source_file="res://Admiral/images/charui/hands/multiplayer_hand_admiral_rock.png"
+dest_files=["res://.godot/imported/multiplayer_hand_admiral_rock.png-c65bac4f342e080b1859d4217f2c5fb3.ctex"]
 
 [params]
 
