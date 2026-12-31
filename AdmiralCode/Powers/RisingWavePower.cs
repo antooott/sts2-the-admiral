@@ -1,5 +1,6 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -11,12 +12,12 @@ public sealed class RisingWavePower : AdmiralPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
-    
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        if (this.Owner.Player != player)
+        if (!participants.Contains<Creature>(this.Owner))
             return;
         Decimal calcVigor = Math.Floor((Decimal) this.Owner.GetPowerAmount<VigorPower>() / this.Amount);
-        await PowerCmd.Apply<VigorPower>(choiceContext, this.Owner, calcVigor, this.Owner, null);
+        this.Flash();
+        await PowerCmd.Apply<VigorPower>((PlayerChoiceContext) new ThrowingPlayerChoiceContext(), this.Owner, calcVigor, this.Owner, null);
     }
 }
