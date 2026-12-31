@@ -50,7 +50,7 @@ public sealed class Cannon : CustomMonsterModel
       await CreatureCmd.Heal(this.Creature, 3);
     if (player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive) != null)
     {
-      while (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<BurningRoundsPower>() || this.Creature.HasPower<ImprovisedRoundsPower>())
+      while (this.Creature.HasPower<GunpowderPower>() || this.Creature.HasPower<ImprovisedRoundsPower>())
       {
         IReadOnlyList<Creature> targets = this.Creature.PetOwner!.HasPower<FragbombPower>() ? player.Creature.CombatState!.Enemies : [player.Creature.CombatState!.Enemies.FirstOrDefault(c => c.IsAlive)!];
         if (this.Creature.PetOwner!.HasPower<BreachPower>())
@@ -71,14 +71,13 @@ public sealed class Cannon : CustomMonsterModel
           if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
           {
             await PowerCmd.Remove<GunpowderPower>(this.Creature);
-            await PowerCmd.Remove<BurningRoundsPower>(this.Creature);
             await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
             break;
           }
           continue;
         }
         await FireMove(targets);
-        // check Burning Rounds
+        // check Burning Rounds on player
         if (this.Creature.PetOwner!.HasPower<BurningRoundsPower>())
           await PowerCmd.Apply<BurnPower>(choiceContext, targets,  this.Creature.PetOwner!.Creature.GetPowerAmount<BurningRoundsPower>(), this.Creature, null);
         // decrement gunpowder
@@ -96,7 +95,6 @@ public sealed class Cannon : CustomMonsterModel
         if (!CombatState.IsLiveCombat() || !CombatState.Enemies.Any(c => c.IsAlive))
         {
           await PowerCmd.Remove<GunpowderPower>(this.Creature);
-          await PowerCmd.Remove<BurningRoundsPower>(this.Creature);
           await PowerCmd.Remove<ImprovisedRoundsPower>(this.Creature);
           break;
         }
